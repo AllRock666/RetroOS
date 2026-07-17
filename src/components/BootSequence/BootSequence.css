@@ -1,0 +1,103 @@
+.boot-bios-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+  color: #a8a8a8;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 16px;
+  padding: 20px;
+  box-sizing: border-box;
+  z-index: 99999;
+  cursor: default;
+}
+
+.bios-header {
+  margin-bottom: 30px;
+}
+
+.bios-info {
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.boot-win98-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  cursor: default;
+}
+
+.boot-win98-logo {
+  text-align: center;
+  color: #fff;
+  font-family: var(--font-sans);
+}
+
+.boot-win98-logo h1 {
+  font-size: 40px;
+  font-weight: bold;
+  margin: 0;
+  color: #fff;
+}
+
+.boot-win98-logo h2 {
+  font-size: 70px;
+  font-weight: bold;
+  margin: 0;
+  color: #008080; /* Win98 teal-like accent */
+}
+
+.boot-win98-progress {
+  margin-top: 60px;
+  width: 250px;
+  height: 15px;
+  border: 2px solid #555;
+  padding: 2px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.boot-win98-progress-bar {
+  width: 30px;
+  height: 100%;
+  background: linear-gradient(90deg, #000 0%, #000080 30%, #1084d0 50%, #000080 70%, #000 100%);
+  position: absolute;
+  top: 0;
+  left: -40px;
+  animation: win98-scroll 2s infinite linear;
+}
+
+@keyframes win98-scroll {
+  0% { left: -40px; }
+  100% { left: 250px; }
+}
+
+.boot-desktop-fade {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+  z-index: 99999;
+  pointer-events: none;
+  animation: fadeOut 1s forwards;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}

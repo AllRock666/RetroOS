@@ -1,0 +1,138 @@
+/* Vanilla CSS - Windows 98 Theme */
+
+:root {
+  --color-bg: #008080; /* Classic Win98 Teal Desktop */
+  --color-text: #000000; /* Standard Black Text */
+  --color-window-bg: #c0c0c0; /* Win98 gray */
+  --color-window-border-light: #ffffff;
+  --color-window-border-dark: #808080;
+  --color-window-border-darker: #000000;
+  --color-titlebar-bg: #000080; /* Win98 titlebar blue */
+  --color-titlebar-text: #ffffff;
+
+  /* Fonts */
+  --font-sans: 'Tahoma', 'MS Sans Serif', 'Arial', sans-serif;
+  --font-mono: 'Consolas', 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  overflow: hidden; /* Hide main scrollbar, we'll scroll inside windows */
+  cursor: default;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+a {
+  color: #0000ee;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+a:hover {
+  color: #000080;
+}
+
+/* Selection */
+::selection {
+  background: #000080;
+  color: #ffffff;
+}
+
+/* Win98 Button styling */
+.win98-button {
+  background-color: var(--color-window-bg);
+  color: black;
+  border: 1px solid;
+  border-top-color: var(--color-window-border-light);
+  border-left-color: var(--color-window-border-light);
+  border-right-color: var(--color-window-border-darker);
+  border-bottom-color: var(--color-window-border-darker);
+  box-shadow: inset 1px 1px 0px var(--color-window-border-light), inset -1px -1px 0px var(--color-window-border-dark);
+  padding: 4px 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+}
+
+.win98-button:active {
+  border-top-color: var(--color-window-border-darker);
+  border-left-color: var(--color-window-border-darker);
+  border-right-color: var(--color-window-border-light);
+  border-bottom-color: var(--color-window-border-light);
+  box-shadow: inset 1px 1px 0px var(--color-window-border-dark);
+  padding: 5px 7px 3px 9px;
+}
+
+.win98-button:disabled {
+  color: #808080;
+  text-shadow: 1px 1px 0px #ffffff;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+::-webkit-scrollbar-track {
+  background: #dfdfdf;
+  border-left: 1px solid var(--color-window-border-light);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-window-bg);
+  border: 1px solid;
+  border-top-color: var(--color-window-border-light);
+  border-left-color: var(--color-window-border-light);
+  border-right-color: var(--color-window-border-darker);
+  border-bottom-color: var(--color-window-border-darker);
+  box-shadow: inset 1px 1px 0px var(--color-window-border-light), inset -1px -1px 0px var(--color-window-border-dark);
+}
+::-webkit-scrollbar-corner {
+  background: #dfdfdf;
+}
+
+/* Window Panel Insets (for sunken content areas like lists, textareas) */
+.win98-sunken {
+  background: #ffffff;
+  border: 1px solid;
+  border-top-color: var(--color-window-border-dark);
+  border-left-color: var(--color-window-border-dark);
+  border-right-color: var(--color-window-border-light);
+  border-bottom-color: var(--color-window-border-light);
+  box-shadow: inset 1px 1px 0px var(--color-window-border-darker);
+}
+
+/* Blinking Cursor (keep for terminal) */
+.blinking-cursor {
+  display: inline-block;
+  width: 10px;
+  height: 1em;
+  background-color: var(--color-window-bg);
+  vertical-align: bottom;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+

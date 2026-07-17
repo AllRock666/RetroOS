@@ -1,0 +1,16 @@
+[
+  {
+    "id": "song_1",
+    "title": "Vaporwave Nights",
+    "artist": "Retro Synth",
+    "album": "Midnight Vibes",
+    "genre": "Vaporwave",
+    "duration": 210,
+    "year": "2024",
+    "favorite": true,
+    "mood": "chill",
+    "coverImage": "",
+    "audioFile": "vaporwave_nights.mp3",
+    "tags": ["synth", "chill"]
+  }
+]

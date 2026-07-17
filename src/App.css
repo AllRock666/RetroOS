@@ -1,0 +1,70 @@
+.desktop-environment {
+  position: relative;
+  /* width and height are handled inline by the scaler */
+}
+
+.boot-sequence {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #008080;
+  color: #000;
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+}
+
+.loading-bar {
+  animation: load 2s steps(10, end);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+@keyframes load {
+  0% { width: 0; }
+  100% { width: 100%; }
+}
+
+.desktop-icons {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 20px;
+  max-height: 700px;
+  z-index: 1;
+  user-select: none;
+}
+
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 80px;
+  cursor: pointer;
+}
+
+.icon-image {
+  font-size: 2.5rem;
+  padding: 5px;
+}
+
+.desktop-icon:active .icon-image {
+  filter: brightness(0.5);
+}
+
+.icon-text {
+  text-align: center;
+  color: white;
+  background-color: transparent;
+  padding: 2px 4px;
+  font-size: 12px;
+}
+
+.desktop-icon:hover .icon-text {
+  background-color: #000080;
+  border: 1px dotted #ffffff;
+}
