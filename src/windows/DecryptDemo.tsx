@@ -18,7 +18,7 @@ const DecryptDemo: React.FC<{ openWindow?: (id: string) => void }> = () => {
       targetText = mode === 'encrypt' 
         ? btoa(inputText).split('').map(c => String.fromCharCode(c.charCodeAt(0) + 1)).join('') // Simple rot+base64
         : atob(inputText.split('').map(c => String.fromCharCode(c.charCodeAt(0) - 1)).join('')); // decode
-    } catch (e) {
+    } catch {
       targetText = 'ERROR: INVALID ENCRYPTED PAYLOAD DETECTED.';
     }
 

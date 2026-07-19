@@ -142,7 +142,7 @@ const Terminal: React.FC<TerminalProps> = ({ onCommand }) => {
                 {nodes.length} File(s)
               </div>
             );
-          } catch (e) {
+          } catch {
             output = 'File Not Found';
           }
           break;

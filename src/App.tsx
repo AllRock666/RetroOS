@@ -65,6 +65,7 @@ const App: React.FC = () => {
     if (!booting) {
       loadDesktop();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const [isMobile, setIsMobile] = useState(false);

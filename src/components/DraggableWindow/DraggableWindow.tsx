@@ -84,6 +84,7 @@ const DraggableWindow: React.FC<DraggableWindowProps> = ({
       window.removeEventListener('touchmove', handleMouseMove);
       window.removeEventListener('touchend', handleMouseUp);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isDragging]);
 
   if (isClosed) return null;
