@@ -7,8 +7,8 @@ const Contact: React.FC = () => {
       <br />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
         <div><b>Email:</b> <a href="mailto:void@example.com">void@example.com</a></div>
-        <div><b>GitHub:</b> <a href="https://github.com" target="_blank" rel="noreferrer">github.com/guest99</a></div>
-        <div><b>LinkedIn:</b> <a href="https://linkedin.com" target="_blank" rel="noreferrer">linkedin.com/in/guest99</a></div>
+        <div><b>GitHub:</b> <a href="https://github.com/AllRock666" target="_blank" rel="noreferrer">github.com/AllRock666</a></div>
+        <div><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/niranjanambi" target="_blank" rel="noreferrer">linkedin.com/in/niranjanambi</a></div>
         <div><b>Discord:</b> guest_user_99#1337</div>
         <br />
         <div>

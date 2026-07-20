@@ -6,10 +6,10 @@ const Links: React.FC = () => {
       <h2 style={{ textAlign: 'center', color: '#000080' }}>HYPERLINKS</h2>
       <br />
       <div style={{ display: 'grid', gap: '10px', gridTemplateColumns: '1fr 1fr' }}>
-        <a href="https://github.com/NiranjanAmbi" target="_blank" rel="noreferrer" style={{ textDecoration: 'none' }}>
+        <a href="https://github.com/AllRock666" target="_blank" rel="noreferrer" style={{ textDecoration: 'none' }}>
           <div style={{ border: '1px solid #808080', padding: '10px', textAlign: 'center' }}>[ GitHub ]</div>
         </a>
-        <a href="https://linkedin.com/in/NiranjanAmbi" target="_blank" rel="noreferrer" style={{ textDecoration: 'none' }}>
+        <a href="https://www.linkedin.com/in/niranjanambi" target="_blank" rel="noreferrer" style={{ textDecoration: 'none' }}>
           <div style={{ border: '1px solid #808080', padding: '10px', textAlign: 'center' }}>[ LinkedIn ]</div>
         </a>
         <a href="#" target="_blank" rel="noreferrer" style={{ textDecoration: 'none' }}>
