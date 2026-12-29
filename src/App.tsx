@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import DraggableWindow from './components/DraggableWindow/DraggableWindow';
 import Taskbar from './components/Taskbar/Taskbar';
 import BootSequence from './components/BootSequence/BootSequence';
-import GlobalMediaPlayer from './components/GlobalMediaPlayer/GlobalMediaPlayer';
 
 // Kernel imports
 import { Kernel } from './os/Kernel';
@@ -31,6 +30,14 @@ const ExeIcon = () => (
     <rect x="4" y="6" width="24" height="6" fill="#000080" />
     <rect x="8" y="14" width="16" height="10" fill="#fff" stroke="#000" strokeWidth="1" />
     <circle cx="16" cy="19" r="3" fill="#ff0000" />
+  </svg>
+);
+
+const ProjectIcon = () => (
+  <svg width="40" height="40" viewBox="0 0 32 32" style={{ filter: 'drop-shadow(2px 2px 0px rgba(0,0,0,0.5))' }}>
+    <path d="M2,6 L12,6 L14,10 L30,10 L30,26 L2,26 Z" fill="#ffcc00" stroke="#000" strokeWidth="1" />
+    <path d="M2,10 L30,10" stroke="#fff" strokeWidth="1" />
+    <polygon points="16,13 18,17 22,17 19,20 20,24 16,21 12,24 13,20 10,17 14,17" fill="#000080" />
   </svg>
 );
 
@@ -116,8 +123,9 @@ const App: React.FC = () => {
   };
 
   const renderIcon = (type: string, name: string) => {
+    if (name.includes('PROJECTS') || name.startsWith('Projects')) return <ProjectIcon />;
     if (name.endsWith('.TXT') || name.endsWith('.LOG')) return <TextIcon />;
-    if (type === 'folder') return <FolderIcon />;
+    if (type === 'folder' || name.endsWith('.fld')) return <FolderIcon />;
     return <ExeIcon />;
   };
 
@@ -182,7 +190,6 @@ const App: React.FC = () => {
             </DraggableWindow>
           );
         })}
-        <GlobalMediaPlayer />
         <Taskbar />
       </div>
     </div>

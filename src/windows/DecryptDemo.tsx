@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-const DecryptDemo: React.FC<{ openWindow?: (id: string) => void }> = () => {
+const DecryptDemo: React.FC = () => {
   const [inputText, setInputText] = useState('');
   const [outputText, setOutputText] = useState('');
   const [mode, setMode] = useState<'encrypt' | 'decrypt'>('encrypt');
@@ -10,16 +10,15 @@ const DecryptDemo: React.FC<{ openWindow?: (id: string) => void }> = () => {
     if (!inputText.trim()) return;
     setIsProcessing(true);
     setOutputText('');
-    
-    // Simulate complex processing
+
     let currentText = '';
     let targetText = '';
     try {
-      targetText = mode === 'encrypt' 
-        ? btoa(inputText).split('').map(c => String.fromCharCode(c.charCodeAt(0) + 1)).join('') // Simple rot+base64
-        : atob(inputText.split('').map(c => String.fromCharCode(c.charCodeAt(0) - 1)).join('')); // decode
+      targetText = mode === 'encrypt'
+        ? btoa(inputText).split('').map(c => String.fromCharCode(c.charCodeAt(0) + 1)).join('')
+        : atob(inputText.split('').map(c => String.fromCharCode(c.charCodeAt(0) - 1)).join(''));
     } catch {
-      targetText = 'ERROR: INVALID ENCRYPTED PAYLOAD DETECTED.';
+      targetText = 'ERROR: INVALID ENCODED PAYLOAD.';
     }
 
     let i = 0;
@@ -38,30 +37,33 @@ const DecryptDemo: React.FC<{ openWindow?: (id: string) => void }> = () => {
 
   return (
     <div style={{ padding: '15px', fontFamily: 'var(--font-sans)', height: '100%', display: 'flex', flexDirection: 'column' }}>
-      <h2 style={{ textAlign: 'center', marginBottom: '20px', color: '#000', borderBottom: '2px solid #808080', paddingBottom: '10px', fontWeight: 'bold' }}>
-        DeCrypt - Secure Transmission
+      <h2 style={{ textAlign: 'center', marginBottom: '6px', color: '#000', borderBottom: '2px solid #808080', paddingBottom: '8px', fontWeight: 'bold' }}>
+        Toy Cipher — ROT+Base64 Text Utility
       </h2>
+      <p style={{ fontSize: '11px', color: '#444', textAlign: 'center', marginBottom: '12px' }}>
+        Educational toy Base64 + character-shift widget (unrelated to the DeCrypt Bitcoin anomaly detection project).
+      </p>
 
-      <div style={{ display: 'flex', gap: '10px', marginBottom: '15px' }}>
-        <button 
-          className="win98-button" 
+      <div style={{ display: 'flex', gap: '10px', marginBottom: '12px' }}>
+        <button
+          className="win98-button"
           style={{ flex: 1, backgroundColor: mode === 'encrypt' ? '#000080' : '#c0c0c0', color: mode === 'encrypt' ? '#fff' : '#000' }}
           onClick={() => setMode('encrypt')}
         >
-          [ ENCRYPT ]
+          [ ENCODE ]
         </button>
-        <button 
-          className="win98-button" 
+        <button
+          className="win98-button"
           style={{ flex: 1, backgroundColor: mode === 'decrypt' ? '#000080' : '#c0c0c0', color: mode === 'decrypt' ? '#fff' : '#000' }}
           onClick={() => setMode('decrypt')}
         >
-          [ DECRYPT ]
+          [ DECODE ]
         </button>
       </div>
 
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '5px' }}>
-        <div style={{ color: '#000', fontWeight: 'bold', fontSize: '13px' }}>Input Data:</div>
-        <textarea 
+        <div style={{ color: '#000', fontWeight: 'bold', fontSize: '13px' }}>Input Text:</div>
+        <textarea
           className="win98-sunken"
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
@@ -73,24 +75,24 @@ const DecryptDemo: React.FC<{ openWindow?: (id: string) => void }> = () => {
             resize: 'none',
             outline: 'none'
           }}
-          placeholder="Enter text..."
+          placeholder="Enter ASCII text..."
         />
       </div>
 
-      <div style={{ textAlign: 'center', margin: '15px 0' }}>
-        <button 
-          className="win98-button" 
+      <div style={{ textAlign: 'center', margin: '12px 0' }}>
+        <button
+          className="win98-button"
           onClick={processText}
           disabled={isProcessing || !inputText}
           style={{ padding: '5px 20px', fontWeight: 'bold' }}
         >
-          {isProcessing ? 'Processing...' : `Execute ${mode === 'encrypt' ? 'Encryption' : 'Decryption'}`}
+          {isProcessing ? 'Processing...' : `Run Toy ${mode === 'encrypt' ? 'Encode' : 'Decode'}`}
         </button>
       </div>
 
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '5px' }}>
-        <div style={{ color: '#000', fontWeight: 'bold', fontSize: '13px' }}>Output Data:</div>
-        <textarea 
+        <div style={{ color: '#000', fontWeight: 'bold', fontSize: '13px' }}>Output:</div>
+        <textarea
           className="win98-sunken"
           value={outputText}
           readOnly

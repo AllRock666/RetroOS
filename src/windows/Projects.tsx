@@ -1,172 +1,483 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
+import { projectsData, type ProjectItem } from '../data/projectsData';
 
-const projectsData = [
-  {
-    name: 'DeCrypt',
-    status: 'COMPLETE',
-    language: 'Python',
-    difficulty: 'BEGINNER',
-    repo: 'https://github.com/AllRock666/DeCrypt',
-    demo: '#',
-    desc: '⭐ MY VERY FIRST PROJECT! ⭐ An early exploration into cryptography and decryption algorithms. This CLI tool allows users to encrypt and decrypt sensitive payloads. It served as a foundational project for understanding cryptographic principles and basic software engineering.',
-    tech: 'Python, Cryptography'
-  },
-  {
-    name: 'Proof of Physical Capture',
-    status: 'WIP',
-    language: 'Hardware / Software',
-    difficulty: 'HARD',
-    repo: 'https://github.com/AllRock666/Proof-of-Physical-Capture',
-    demo: '#',
-    desc: 'An experimental project exploring physical capture proofs and cryptographic verification. Focuses on integrating hardware constraints with software validation protocols to ensure a device is physically present and untampered.',
-    tech: 'Hardware/Software Integration'
-  },
-  {
-    name: 'MemoAI',
-    status: 'COMPLETE',
-    language: 'JavaScript / Python',
-    difficulty: 'HARD',
-    repo: 'https://github.com/AllRock666/MemoAI',
-    demo: '#',
-    desc: '🧠 An AI-powered Alzheimer’s memory companion. Features include voice/text interaction, memory retrieval, cognitive anomaly detection, multilingual support, caregiver monitoring, and structured patient data collection for personalized memory assistance.',
-    tech: 'React Native, FastAPI, Groq LLMs, ChromaDB'
-  },
-  {
-    name: 'Kubernetes Attack Path Visualizer',
-    status: 'COMPLETE',
-    language: 'Python',
-    difficulty: 'EXTREME',
-    repo: 'https://github.com/AllRock666/Kubernetes-Attack-Path-Visualizer',
-    demo: '#',
-    desc: 'Graph-based Kubernetes security CLI. Models cluster state as a directed acyclic graph using NetworkX, then runs BFS (blast radius), Dijkstra (shortest attack path), and DFS (cycle detection) to surface hidden multi-hop RBAC privilege escalation chains. Outputs a PDF Kill Chain Report with risk scores.',
-    tech: 'NetworkX, BFS/DFS/Dijkstra, Kubernetes API'
-  },
-  {
-    name: 'Tile-based RPG Engine',
-    status: 'COMPLETE',
-    language: 'Java',
-    difficulty: 'MEDIUM',
-    repo: 'https://github.com/AllRock666/tile-based-rpg-engine',
-    demo: '#',
-    desc: 'A robust Java-based 2D top-down RPG engine. Features include a dynamic tile-based movement system, autonomous NPC AI, real-time collision detection, camera scrolling mechanics, and interactive environmental objects.',
-    tech: 'Java Swing, OOP'
-  },
-  {
-    name: 'CertiWipe',
-    status: 'COMPLETE',
-    language: 'Python',
-    difficulty: 'HARD',
-    repo: 'https://github.com/AllRock666/CertiWipe',
-    demo: '#',
-    desc: 'An advanced Storage Analyzer & Erasure Verification Tool. Provides highly secure drive wiping compliant with NIST SP 800-88 Rev. 1. Automatically generates cryptographically signed (RSA-2048/SHA-256) digital certificates. Includes a Tkinter GUI and a Flask-based verification server.',
-    tech: 'Python, RSA Crypto, Flask, Tkinter'
-  },
-  {
-    name: 'Associative-Memory-QA',
-    status: 'WIP',
-    language: 'Python',
-    difficulty: 'HARD',
-    repo: 'https://github.com/AllRock666/Associative-Memory-QA',
-    demo: '#',
-    desc: 'A production-ready QA system replacing traditional RAG with energy-minimization-based associative memory retrieval. Built using Modern Hopfield Networks for querying long documents. Features multi-query fusion, noise handling, query expansion, and a Streamlit interface.',
-    tech: 'Python, ML, Modern Hopfield Networks, Streamlit'
-  },
-  {
-    name: 'CapsNETProject',
-    status: 'COMPLETE',
-    language: 'Python',
-    difficulty: 'EXTREME',
-    repo: 'https://github.com/AllRock666/CapsNETProject',
-    demo: '#',
-    desc: 'Implementation and experiments with Capsule Networks (CapsNet) for advanced image recognition. Includes comprehensive training and inference pipelines designed to overcome the spatial relationship limitations of traditional Convolutional Neural Networks.',
-    tech: 'Python, Deep Learning, CapsNet'
-  }
-];
+const CATEGORIES = ['All', 'Security & Systems', 'AI & ML', 'Game Dev', 'Web & Mobile'] as const;
 
-const Projects: React.FC<{ openWindow?: (id: string) => void }> = ({ openWindow }) => {
-  const [selectedIdx, setSelectedIdx] = useState(0);
-  const proj = projectsData[selectedIdx];
+const Projects: React.FC = () => {
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [selectedId, setSelectedId] = useState<string>(projectsData[0].id);
+
+  const filteredProjects = useMemo(() => {
+    return projectsData.filter((p) => {
+      const matchesCategory = selectedCategory === 'All' || p.category === selectedCategory;
+      const q = searchQuery.toLowerCase().trim();
+      const matchesSearch =
+        !q ||
+        p.name.toLowerCase().includes(q) ||
+        p.desc.toLowerCase().includes(q) ||
+        p.language.toLowerCase().includes(q) ||
+        p.tech.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        (p.publication && p.publication.toLowerCase().includes(q));
+      return matchesCategory && matchesSearch;
+    });
+  }, [selectedCategory, searchQuery]);
+
+  const currentProject: ProjectItem = useMemo(() => {
+    const found = filteredProjects.find((p) => p.id === selectedId);
+    if (found) return found;
+    return filteredProjects[0] || projectsData[0];
+  }, [filteredProjects, selectedId]);
+
+  const getDifficultyColor = (diff: ProjectItem['difficulty']) => {
+    switch (diff) {
+      case 'BEGINNER':
+        return { bg: '#2b8a3e', text: '#ffffff' };
+      case 'MEDIUM':
+        return { bg: '#1971c2', text: '#ffffff' };
+      case 'HARD':
+        return { bg: '#d9480f', text: '#ffffff' };
+      case 'EXTREME':
+        return { bg: '#c92a2a', text: '#ffffff' };
+    }
+  };
+
+  const getCategoryCount = (cat: string) => {
+    if (cat === 'All') return projectsData.length;
+    return projectsData.filter((p) => p.category === cat).length;
+  };
 
   return (
-    <div style={{ display: 'flex', height: '100%', fontFamily: 'var(--font-sans)', margin: '-10px' }}>
-      {/* Sidebar List */}
-      <div className="win98-sunken" style={{ width: '200px', backgroundColor: '#ffffff', padding: '10px', overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
-        <h3 style={{ color: '#000', textAlign: 'center', marginBottom: '15px', borderBottom: '1px solid #c0c0c0', paddingBottom: '5px' }}>Projects</h3>
-        <ul style={{ listStyleType: 'none', padding: 0, margin: 0, flex: 1 }}>
-          {projectsData.map((p, i) => (
-            <li 
-              key={i} 
-              onClick={() => setSelectedIdx(i)}
-              style={{
-                cursor: 'pointer',
-                padding: '4px 5px',
-                marginBottom: '2px',
-                backgroundColor: selectedIdx === i ? '#000080' : 'transparent',
-                color: selectedIdx === i ? '#fff' : '#000',
-                border: selectedIdx === i ? '1px dotted #fff' : '1px solid transparent',
-                fontSize: '12px',
-                whiteSpace: 'nowrap',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis'
-              }}
-              title={p.name}
-            >
-              {p.name === 'DeCrypt' ? '⭐ ' : '📁 '}{p.name}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Main Content Pane */}
-      <div style={{ flex: 1, padding: '20px', backgroundColor: '#c0c0c0', position: 'relative', overflowY: 'auto' }}>
-        <h2 style={{ color: '#000', marginBottom: '10px', fontWeight: 'bold' }}>{proj.name}</h2>
-        
-        <table style={{ width: '100%', fontSize: '13px', marginBottom: '20px', borderCollapse: 'collapse', color: '#000' }}>
-          <tbody>
-            <tr>
-              <td style={{ width: '120px', padding: '5px 0', fontWeight: 'bold' }}>Status:</td>
-              <td style={{ padding: '5px 0' }}>{proj.status}</td>
-            </tr>
-            <tr>
-              <td style={{ padding: '5px 0', fontWeight: 'bold' }}>Language:</td>
-              <td style={{ padding: '5px 0' }}>{proj.language}</td>
-            </tr>
-            <tr>
-              <td style={{ padding: '5px 0', fontWeight: 'bold' }}>Difficulty:</td>
-              <td style={{ padding: '5px 0' }}>{proj.difficulty}</td>
-            </tr>
-            <tr>
-              <td style={{ padding: '5px 0', fontWeight: 'bold' }}>Tech Stack:</td>
-              <td style={{ padding: '5px 0' }}>{proj.tech}</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div className="win98-sunken" style={{ 
-          padding: '15px', 
-          minHeight: '100px',
-          marginBottom: '20px',
-          lineHeight: '1.4',
-          fontSize: '13px',
-          color: '#000'
-        }}>
-          {proj.desc}
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        height: '100%',
+        fontFamily: 'var(--font-sans)',
+        margin: '-10px',
+        backgroundColor: '#c0c0c0',
+        userSelect: 'none'
+      }}
+    >
+      {/* Top Banner & Filter Bar */}
+      <div
+        style={{
+          padding: '8px 10px',
+          backgroundColor: '#dfdfdf',
+          borderBottom: '2px groove #ffffff',
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '8px',
+          alignItems: 'center',
+          justifyContent: 'space-between'
+        }}
+      >
+        <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap', alignItems: 'center' }}>
+          <span style={{ fontSize: '12px', fontWeight: 'bold', marginRight: '4px' }}>Category:</span>
+          {CATEGORIES.map((cat) => {
+            const isSelected = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                className="win98-button"
+                onClick={() => setSelectedCategory(cat)}
+                style={{
+                  fontSize: '11px',
+                  padding: '2px 8px',
+                  fontWeight: isSelected ? 'bold' : 'normal',
+                  backgroundColor: isSelected ? '#000080' : '#c0c0c0',
+                  color: isSelected ? '#ffffff' : '#000000'
+                }}
+              >
+                {cat} ({getCategoryCount(cat)})
+              </button>
+            );
+          })}
         </div>
 
-        <div style={{ display: 'flex', gap: '15px' }}>
-          <button className="win98-button" style={{ padding: '5px 15px' }} onClick={() => window.open(proj.repo, '_blank')}>
-            Open GitHub Repository
-          </button>
-          {proj.name === 'DeCrypt' && (
-            <button className="win98-button" style={{ padding: '5px 15px', color: '#ff0000' }} onClick={() => openWindow && openWindow('decrypt')}>
-              Execute Demo
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <span style={{ fontSize: '12px', fontWeight: 'bold' }}>Find:</span>
+          <input
+            type="text"
+            placeholder="Search projects..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="win98-sunken"
+            style={{
+              padding: '3px 6px',
+              fontSize: '12px',
+              fontFamily: 'var(--font-sans)',
+              width: '160px',
+              outline: 'none'
+            }}
+          />
+          {searchQuery && (
+            <button
+              className="win98-button"
+              style={{ padding: '2px 6px', fontSize: '11px' }}
+              onClick={() => setSearchQuery('')}
+              title="Clear search"
+            >
+              ✕
             </button>
           )}
         </div>
+      </div>
+
+      {/* Main Split View */}
+      <div style={{ display: 'flex', flex: 1, minHeight: 0, overflow: 'hidden' }}>
+        {/* Left Sidebar List */}
+        <div
+          className="win98-sunken"
+          style={{
+            width: '260px',
+            backgroundColor: '#ffffff',
+            margin: '8px 0 8px 8px',
+            overflowY: 'auto',
+            display: 'flex',
+            flexDirection: 'column'
+          }}
+        >
+          <div
+            style={{
+              padding: '6px 8px',
+              backgroundColor: '#000080',
+              color: '#ffffff',
+              fontSize: '12px',
+              fontWeight: 'bold',
+              display: 'flex',
+              justifyContent: 'space-between'
+            }}
+          >
+            <span>Project Index</span>
+            <span>{filteredProjects.length} items</span>
+          </div>
+
+          <ul style={{ listStyleType: 'none', padding: 0, margin: 0, flex: 1, overflowY: 'auto' }}>
+            {filteredProjects.map((p) => {
+              const isSelected = p.id === currentProject.id;
+              const diffColor = getDifficultyColor(p.difficulty);
+
+              return (
+                <li
+                  key={p.id}
+                  onClick={() => setSelectedId(p.id)}
+                  style={{
+                    cursor: 'pointer',
+                    padding: '6px 8px',
+                    borderBottom: '1px solid #eeeeee',
+                    backgroundColor: isSelected ? '#000080' : 'transparent',
+                    color: isSelected ? '#ffffff' : '#000000',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '2px'
+                  }}
+                  title={p.name}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <span
+                      style={{
+                        fontWeight: 'bold',
+                        fontSize: '12px',
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        maxWidth: '170px'
+                      }}
+                    >
+                      {p.id === 'decrypt' ? '⭐ ' : '📁 '}
+                      {p.name}
+                    </span>
+                    <span
+                      style={{
+                        fontSize: '9px',
+                        padding: '1px 4px',
+                        fontWeight: 'bold',
+                        borderRadius: '2px',
+                        backgroundColor: p.status === 'COMPLETE' ? '#2b8a3e' : '#f59f00',
+                        color: '#ffffff'
+                      }}
+                    >
+                      {p.status}
+                    </span>
+                  </div>
+
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '10px' }}>
+                    <span style={{ color: isSelected ? '#cce0ff' : '#666666' }}>{p.language}</span>
+                    <span
+                      style={{
+                        fontSize: '9px',
+                        padding: '0 4px',
+                        borderRadius: '2px',
+                        backgroundColor: isSelected ? 'rgba(255,255,255,0.2)' : diffColor.bg,
+                        color: isSelected ? '#ffffff' : diffColor.text
+                      }}
+                    >
+                      {p.difficulty}
+                    </span>
+                  </div>
+                </li>
+              );
+            })}
+
+            {filteredProjects.length === 0 && (
+              <li style={{ padding: '20px 10px', textAlign: 'center', color: '#888888', fontSize: '12px' }}>
+                No projects found matching filter.
+              </li>
+            )}
+          </ul>
+        </div>
+
+        {/* Right Details Pane */}
+        {currentProject && (
+          <div
+            style={{
+              flex: 1,
+              padding: '12px 16px',
+              overflowY: 'auto',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px'
+            }}
+          >
+            {/* Project Title Header */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'baseline',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '8px',
+                borderBottom: '2px solid #808080',
+                paddingBottom: '8px'
+              }}
+            >
+              <div>
+                <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 'bold', color: '#000000' }}>
+                  {currentProject.id === 'decrypt' && '⭐ '}
+                  {currentProject.name}
+                </h2>
+                <div style={{ fontSize: '11px', color: '#555555', marginTop: '2px' }}>
+                  Category: <b>{currentProject.category}</b>
+                  {currentProject.year && (
+                    <>
+                      {' '}| Year: <b>{currentProject.year}</b>
+                    </>
+                  )}
+                </div>
+                {currentProject.publication && (
+                  <div
+                    style={{
+                      display: 'inline-block',
+                      marginTop: '6px',
+                      padding: '2px 8px',
+                      fontSize: '11px',
+                      fontWeight: 'bold',
+                      backgroundColor: '#fff3bf',
+                      color: '#5f3dc4',
+                      border: '1px solid #808080'
+                    }}
+                  >
+                    📄 {currentProject.publication}
+                  </div>
+                )}
+              </div>
+
+              <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                <span
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 'bold',
+                    padding: '2px 8px',
+                    backgroundColor: currentProject.status === 'COMPLETE' ? '#2b8a3e' : '#e67700',
+                    color: '#ffffff',
+                    border: '1px solid #000'
+                  }}
+                >
+                  {currentProject.status === 'COMPLETE' ? '✔ COMPLETED' : '⚡ IN PROGRESS'}
+                </span>
+                <span
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 'bold',
+                    padding: '2px 8px',
+                    backgroundColor: getDifficultyColor(currentProject.difficulty).bg,
+                    color: '#ffffff',
+                    border: '1px solid #000'
+                  }}
+                >
+                  {currentProject.difficulty}
+                </span>
+              </div>
+            </div>
+
+            {/* Quick Metadata Box */}
+            <table
+              className="win98-sunken"
+              style={{
+                width: '100%',
+                fontSize: '12px',
+                borderCollapse: 'collapse',
+                backgroundColor: '#ffffff',
+                padding: '6px'
+              }}
+            >
+              <tbody>
+                <tr style={{ borderBottom: '1px solid #eaeaea' }}>
+                  <td style={{ width: '110px', padding: '6px 10px', fontWeight: 'bold', color: '#000080' }}>
+                    Primary Lang:
+                  </td>
+                  <td style={{ padding: '6px 10px', color: '#000' }}>{currentProject.language}</td>
+                </tr>
+                <tr style={{ borderBottom: currentProject.repo || currentProject.publication ? '1px solid #eaeaea' : 'none' }}>
+                  <td style={{ padding: '6px 10px', fontWeight: 'bold', color: '#000080' }}>Tech Stack:</td>
+                  <td style={{ padding: '6px 10px', color: '#000' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
+                      {currentProject.tech.split(',').map((t, idx) => (
+                        <span
+                          key={idx}
+                          style={{
+                            backgroundColor: '#e9ecef',
+                            color: '#000080',
+                            border: '1px solid #ced4da',
+                            padding: '1px 6px',
+                            fontSize: '11px',
+                            borderRadius: '3px'
+                          }}
+                        >
+                          {t.trim()}
+                        </span>
+                      ))}
+                    </div>
+                  </td>
+                </tr>
+                {currentProject.publication && (
+                  <tr style={{ borderBottom: currentProject.repo ? '1px solid #eaeaea' : 'none' }}>
+                    <td style={{ padding: '6px 10px', fontWeight: 'bold', color: '#000080' }}>Publication:</td>
+                    <td style={{ padding: '6px 10px', color: '#000', fontWeight: 'bold' }}>
+                      {currentProject.publication}
+                    </td>
+                  </tr>
+                )}
+                {currentProject.repo && (
+                  <tr>
+                    <td style={{ padding: '6px 10px', fontWeight: 'bold', color: '#000080' }}>Repository:</td>
+                    <td style={{ padding: '6px 10px' }}>
+                      <a
+                        href={currentProject.repo}
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{ color: '#0000ee', textDecoration: 'underline', wordBreak: 'break-all' }}
+                      >
+                        {currentProject.repo}
+                      </a>
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+
+            {/* Description */}
+            <div>
+              <div style={{ fontWeight: 'bold', fontSize: '12px', marginBottom: '4px', color: '#000' }}>
+                Project Overview:
+              </div>
+              <div
+                className="win98-sunken"
+                style={{
+                  padding: '10px 12px',
+                  backgroundColor: '#ffffff',
+                  lineHeight: '1.5',
+                  fontSize: '12px',
+                  color: '#111'
+                }}
+              >
+                {currentProject.desc}
+              </div>
+            </div>
+
+            {/* Key Highlights */}
+            {currentProject.highlights && currentProject.highlights.length > 0 && (
+              <div>
+                <div style={{ fontWeight: 'bold', fontSize: '12px', marginBottom: '4px', color: '#000' }}>
+                  Key Engineering Highlights:
+                </div>
+                <div
+                  className="win98-sunken"
+                  style={{
+                    padding: '8px 12px',
+                    backgroundColor: '#ffffff',
+                    fontSize: '12px'
+                  }}
+                >
+                  <ul style={{ margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                    {currentProject.highlights.map((h, i) => (
+                      <li key={i} style={{ color: '#222' }}>
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
+
+            {/* Action Buttons (only shown when repo exists) */}
+            {currentProject.repo && (
+              <div style={{ display: 'flex', gap: '10px', marginTop: 'auto', paddingTop: '8px', flexWrap: 'wrap' }}>
+                <button
+                  className="win98-button"
+                  style={{
+                    padding: '6px 16px',
+                    fontWeight: 'bold',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px'
+                  }}
+                  onClick={() => window.open(currentProject.repo, '_blank')}
+                >
+                  <span>🐙</span> Open GitHub Repository
+                </button>
+
+                <button
+                  className="win98-button"
+                  style={{ padding: '6px 12px' }}
+                  onClick={() => {
+                    navigator.clipboard.writeText(`git clone ${currentProject.repo}.git`);
+                    alert(`Copied to clipboard:\ngit clone ${currentProject.repo}.git`);
+                  }}
+                  title="Copy git clone command"
+                >
+                  📋 Copy Git Clone
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Bottom Status Bar */}
+      <div
+        style={{
+          padding: '3px 8px',
+          backgroundColor: '#dfdfdf',
+          borderTop: '2px groove #ffffff',
+          fontSize: '11px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          color: '#333333'
+        }}
+      >
+        <span>
+          Showing <b>{filteredProjects.length}</b> of <b>{projectsData.length}</b> projects
+        </span>
+        <span>
+          Active: <b>{currentProject?.name}</b> ({currentProject?.category})
+        </span>
+        <span>Status: VFS_ONLINE</span>
       </div>
     </div>
   );
 };
 
 export default Projects;
-
