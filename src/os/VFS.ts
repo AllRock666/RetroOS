@@ -1,3 +1,5 @@
+import { osEventBus } from './EventBus';
+
 export type FileType = 'file' | 'folder' | 'executable' | 'shortcut';
 
 export interface VFSMetadata {
@@ -195,6 +197,12 @@ class VirtualFileSystem {
     if (state && state.type === 'folder' && state.metadata && state.metadata.name === 'C:') {
       this.root = state;
     }
+  }
+
+  public saveFile(path: string, content: any): boolean {
+    this.writeFile(path, content);
+    osEventBus.emit('VFS_CHANGED', { path });
+    return true;
   }
 }
 

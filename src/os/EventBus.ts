@@ -1,4 +1,4 @@
-export type EventName = 
+export type EventName =
   | 'OS_BOOT_START'
   | 'OS_BOOT_COMPLETE'
   | 'WINDOW_OPENED'
@@ -11,15 +11,8 @@ export type EventName =
   | 'FS_FILE_RENAMED'
   | 'VFS_CHANGED'
   | 'REGISTRY_CHANGED'
-  | 'MEDIA_PLAY'
-  | 'MEDIA_PAUSE'
-  | 'MEDIA_TIME_UPDATE'
-  | 'MEDIA_TRACK_CHANGED'
-  | 'MEDIA_QUEUE_CHANGED'
-  | 'MEDIA_SETTINGS_CHANGED'
   | 'WALLPAPER_CHANGED'
   | 'THEME_CHANGED'
-  | 'VOLUME_CHANGED'
   | 'NOTIFICATION_SHOWN';
 
 export type EventCallback = (payload?: any) => void;
@@ -52,5 +45,4 @@ class EventBus {
   }
 }
 
-// Export as a singleton
 export const osEventBus = new EventBus();

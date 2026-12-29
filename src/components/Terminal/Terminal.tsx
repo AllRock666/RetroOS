@@ -42,7 +42,7 @@ const Terminal: React.FC<TerminalProps> = ({ onCommand }) => {
 
     const args = trimmed.split(' ').filter(Boolean);
     const command = args[0].toLowerCase();
-    
+
     let output: React.ReactNode = '';
 
     try {
@@ -83,34 +83,6 @@ const Terminal: React.FC<TerminalProps> = ({ onCommand }) => {
         case 'ver':
           output = 'Retro OS [Version 2.0.0]';
           break;
-        case 'nowplaying':
-          const t = os.media.getCurrentTrack();
-          output = t ? `Now Playing\n${t.artist} - ${t.title}` : 'No track playing.';
-          break;
-        case 'play':
-          os.media.play();
-          output = 'Playback started.';
-          break;
-        case 'pause':
-          os.media.pause();
-          output = 'Playback paused.';
-          break;
-        case 'next':
-          os.media.next();
-          output = 'Skipped to next track.';
-          break;
-        case 'prev':
-          os.media.prev();
-          output = 'Skipped to previous track.';
-          break;
-        case 'shuffle':
-          os.media.toggleShuffle();
-          output = `Shuffle is now ${os.media.isShuffle() ? 'ON' : 'OFF'}.`;
-          break;
-        case 'music':
-          os.processes.launch('WINAMP.EXE');
-          output = 'Launched WINAMP.EXE.';
-          break;
         case 'cd':
           if (!args[1]) {
             output = cwd;
@@ -125,20 +97,20 @@ const Terminal: React.FC<TerminalProps> = ({ onCommand }) => {
           }
           break;
         case 'dir':
-        case 'ls':
+        case 'ls': {
           const targetDir = args[1] ? resolvePath(args[1]) : cwd;
           try {
             const nodes = os.fs.readDir(targetDir);
             output = (
               <div>
-                Directory of {targetDir}<br/><br/>
+                Directory of {targetDir}<br /><br />
                 {nodes.map(n => (
                   <div key={n.metadata.name} style={{ display: 'flex' }}>
                     <span style={{ width: '80px' }}>{n.type === 'folder' ? '<DIR>' : ''}</span>
                     <span>{n.metadata.name}</span>
                   </div>
                 ))}
-                <br/>
+                <br />
                 {nodes.length} File(s)
               </div>
             );
@@ -146,6 +118,7 @@ const Terminal: React.FC<TerminalProps> = ({ onCommand }) => {
             output = 'File Not Found';
           }
           break;
+        }
         case 'cat':
         case 'type':
           if (!args[1]) {
@@ -156,21 +129,19 @@ const Terminal: React.FC<TerminalProps> = ({ onCommand }) => {
             output = <div style={{ whiteSpace: 'pre-wrap' }}>{content}</div>;
           }
           break;
-        default:
-          // Try to launch as executable
+        default: {
           const fullCmd = args[0].toUpperCase().endsWith('.EXE') ? args[0].toUpperCase() : args[0].toUpperCase() + '.EXE';
           const apps = os.apps.getAll().map(a => a.executable.toUpperCase());
-          
+
           if (apps.includes(fullCmd)) {
             os.processes.launch(fullCmd, args.slice(1));
             output = `Launching ${fullCmd}...`;
           } else if (os.fs.getNode(resolvePath(args[0]))) {
-             // File exists but isn't an executable string, try to launch associated program
-             os.processes.launch('EXPLORER.EXE', [resolvePath(args[0])]);
+            os.processes.launch('EXPLORER.EXE', [resolvePath(args[0])]);
           } else {
-            os.audio.playError();
             output = `'${command}' is not recognized as an internal or external command, operable program or batch file.`;
           }
+        }
       }
     } catch (e: any) {
       output = e.message || 'An error occurred.';
