@@ -212,13 +212,27 @@ const QuickView: React.FC<QuickViewProps> = ({ openWindow }) => {
         <h3 style={{ margin: '0 0 10px 0', color: '#000080', fontSize: '15px', borderBottom: '2px solid #000080', paddingBottom: '4px' }}>
           Skills
         </h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '8px' }}>
-          {skillsData.map((s) => (
-            <div key={s.name} style={{ border: '1px solid #c0c0c0', padding: '6px 8px', backgroundColor: '#f8f8f8' }}>
-              <div style={{ fontWeight: 'bold', fontSize: '12px', marginBottom: '2px' }}>{s.name}</div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '1px' }}>
-                <span style={{ color: '#000080' }}>{'■'.repeat(s.level)}</span>
-                <span style={{ color: '#808080' }}>{'□'.repeat(10 - s.level)}</span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          {skillsData.map((section) => (
+            <div key={section.group} style={{ border: '1px solid #c0c0c0', padding: '8px', backgroundColor: '#f8f8f8' }}>
+              <div style={{ fontWeight: 'bold', fontSize: '12px', color: '#000080', marginBottom: '6px' }}>
+                {section.group}
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
+                {section.items.map((item) => (
+                  <span
+                    key={item}
+                    style={{
+                      fontSize: '11px',
+                      padding: '2px 7px',
+                      backgroundColor: '#e9ecef',
+                      border: '1px solid #ced4da',
+                      color: '#000080'
+                    }}
+                  >
+                    {item}
+                  </span>
+                ))}
               </div>
             </div>
           ))}

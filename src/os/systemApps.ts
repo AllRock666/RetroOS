@@ -43,7 +43,7 @@ export function registerSystemApps() {
     { exec: 'INIT.EXE', name: 'Home', icon: 'executable', desc: 'System Initialization', comp: Home, w: 460, h: 500 },
     { exec: 'ABOUT.TXT', name: 'About', icon: 'text', desc: 'About Niranjan', comp: About, w: 480, h: 520 },
     { exec: 'EXPLORER.EXE', name: 'Windows Explorer', icon: 'folder', desc: 'File Manager', comp: Explorer, w: 620, h: 460 },
-    { exec: 'SKILLS.SYS', name: 'Skills', icon: 'executable', desc: 'Technical Skills Meter', comp: Skills, w: 380, h: 460 },
+    { exec: 'SKILLS.SYS', name: 'Skills', icon: 'executable', desc: 'Technical Skills', comp: Skills, w: 420, h: 380 },
     { exec: 'TERMINAL.EXE', name: 'Terminal', icon: 'executable', desc: 'MS-DOS Prompt', comp: Terminal, w: 580, h: 360 },
     { exec: 'TOY_CIPHER.EXE', name: 'Toy Cipher', icon: 'executable', desc: 'Toy ROT+Base64 Text Cipher', comp: DecryptDemo, w: 580, h: 460 },
     { exec: 'LINKS.HTM', name: 'Links', icon: 'shortcut', desc: 'Web Badges & Hyperlinks', comp: Links, w: 400, h: 460 },

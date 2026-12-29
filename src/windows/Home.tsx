@@ -174,7 +174,7 @@ const Home: React.FC<HomeProps> = ({ openWindow }) => {
             style={{ padding: '6px', fontSize: '11px', textAlign: 'center' }}
             onClick={() => openWindow && openWindow('SKILLS.SYS')}
           >
-            🛠 Skills Meter
+            🛠 Skills
           </button>
           <button
             className="win98-button"

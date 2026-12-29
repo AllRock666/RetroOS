@@ -249,13 +249,18 @@ const HomePage: React.FC = () => {
             </div>
             <div style={{ padding: '8px' }}>
               <div className="neo-sunken">
-                <div className="neo-skills-grid">
-                  {skillsData.map((s) => (
-                    <div key={s.name} style={{ border: '1px solid #808080', padding: '6px 8px', background: '#f8f8f8' }}>
-                      <div style={{ fontWeight: 'bold', fontSize: '12px', marginBottom: '2px' }}>{s.name}</div>
-                      <div style={{ fontFamily: 'monospace', fontSize: '12px', letterSpacing: '1px' }}>
-                        <span style={{ color: '#000080' }}>{'■'.repeat(s.level)}</span>
-                        <span style={{ color: '#808080' }}>{'□'.repeat(10 - s.level)}</span>
+                <div className="neo-skills-groups">
+                  {skillsData.map((section) => (
+                    <div key={section.group} className="neo-skill-group">
+                      <div style={{ fontWeight: 'bold', fontSize: '12px', color: '#000080', marginBottom: '6px' }}>
+                        {section.group}
+                      </div>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                        {section.items.map((item) => (
+                          <span key={item} className="neo-tag" style={{ fontSize: '12px', padding: '2px 8px' }}>
+                            {item}
+                          </span>
+                        ))}
                       </div>
                     </div>
                   ))}

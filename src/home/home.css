@@ -212,10 +212,16 @@ html, body {
   border: 1px solid #adb5bd;
 }
 
-.neo-skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 8px;
+.neo-skills-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.neo-skill-group {
+  border: 1px solid #808080;
+  padding: 8px;
+  background: #f8f8f8;
 }
 
 @media (max-width: 768px) {
