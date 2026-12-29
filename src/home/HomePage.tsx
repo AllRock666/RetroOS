@@ -4,9 +4,9 @@ import { skillsData } from '../data/skillsData';
 import { useResumeAvailable, RESUME_PDF_PATH } from '../utils/useResumeAvailable';
 
 const FEATURED_IDS = new Set([
+  'associative-memory-qa',
   'decrypt',
   'veripoc',
-  'k8s-attack-path',
   'caneccs-mlops',
   'floorviz',
   'scholia'
@@ -188,7 +188,10 @@ const HomePage: React.FC = () => {
                   {visibleProjects.map((proj) => (
                     <article key={proj.id} className="neo-project-card">
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '6px', flexWrap: 'wrap' }}>
-                        <h2 style={{ margin: 0, fontSize: '15px', color: '#000080' }}>{proj.name}</h2>
+                        <h2 style={{ margin: 0, fontSize: '15px', color: '#000080' }}>
+                          {proj.featured ? '★ ' : ''}
+                          {proj.name}
+                        </h2>
                         <span
                           style={{
                             fontSize: '10px',
@@ -202,6 +205,12 @@ const HomePage: React.FC = () => {
                         </span>
                       </div>
 
+                      {proj.featured && (
+                        <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#000080' }}>
+                          ★ Main Research
+                        </div>
+                      )}
+
                       <div style={{ fontSize: '11px', color: '#555' }}>
                         {proj.category} • {proj.language}
                       </div>
@@ -209,6 +218,12 @@ const HomePage: React.FC = () => {
                       {proj.publication && (
                         <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#5f3dc4' }}>
                           📄 {proj.publication}
+                        </div>
+                      )}
+
+                      {proj.note && (
+                        <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#862e9c' }}>
+                          🔒 {proj.note}
                         </div>
                       )}
 

@@ -54,6 +54,9 @@ export function seedProjects() {
     if (proj.publication) {
       lines.push(`Publication: ${proj.publication}`);
     }
+    if (proj.note) {
+      lines.push(`Note: ${proj.note}`);
+    }
 
     lines.push('', 'Description:', proj.desc);
 

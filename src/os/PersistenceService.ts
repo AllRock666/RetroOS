@@ -6,7 +6,7 @@ class PersistenceService {
   private readonly VFS_KEY = 'retro_os_vfs_v1';
   private readonly REG_KEY = 'retro_os_registry_v1';
   private readonly SEED_VERSION_KEY = 'retro_os_seed_version';
-  public static readonly CURRENT_SEED_VERSION = '2026.12.29-v3';
+  public static readonly CURRENT_SEED_VERSION = '2026.12.29-v5';
 
   private autoSaveInterval: ReturnType<typeof setInterval> | null = null;
   private seedRefreshPending = false;

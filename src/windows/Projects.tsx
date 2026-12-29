@@ -186,7 +186,7 @@ const Projects: React.FC = () => {
                         maxWidth: '170px'
                       }}
                     >
-                      {p.id === 'decrypt' ? '⭐ ' : '📁 '}
+                      {p.featured ? '★ ' : p.id === 'decrypt' ? '⭐ ' : '📁 '}
                       {p.name}
                     </span>
                     <span
@@ -255,7 +255,7 @@ const Projects: React.FC = () => {
             >
               <div>
                 <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 'bold', color: '#000000' }}>
-                  {currentProject.id === 'decrypt' && '⭐ '}
+                  {currentProject.featured ? '★ ' : currentProject.id === 'decrypt' ? '⭐ ' : ''}
                   {currentProject.name}
                 </h2>
                 <div style={{ fontSize: '11px', color: '#555555', marginTop: '2px' }}>
@@ -266,11 +266,29 @@ const Projects: React.FC = () => {
                     </>
                   )}
                 </div>
+                {currentProject.featured && (
+                  <div
+                    style={{
+                      display: 'inline-block',
+                      marginTop: '6px',
+                      marginRight: '6px',
+                      padding: '2px 8px',
+                      fontSize: '11px',
+                      fontWeight: 'bold',
+                      backgroundColor: '#e7f5ff',
+                      color: '#000080',
+                      border: '1px solid #000080'
+                    }}
+                  >
+                    ★ Main Research
+                  </div>
+                )}
                 {currentProject.publication && (
                   <div
                     style={{
                       display: 'inline-block',
                       marginTop: '6px',
+                      marginRight: '6px',
                       padding: '2px 8px',
                       fontSize: '11px',
                       fontWeight: 'bold',
@@ -280,6 +298,22 @@ const Projects: React.FC = () => {
                     }}
                   >
                     📄 {currentProject.publication}
+                  </div>
+                )}
+                {currentProject.note && (
+                  <div
+                    style={{
+                      display: 'inline-block',
+                      marginTop: '6px',
+                      padding: '2px 8px',
+                      fontSize: '11px',
+                      fontWeight: 'bold',
+                      backgroundColor: '#f3f0ff',
+                      color: '#862e9c',
+                      border: '1px solid #808080'
+                    }}
+                  >
+                    🔒 {currentProject.note}
                   </div>
                 )}
               </div>

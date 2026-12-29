@@ -136,9 +136,15 @@ const QuickView: React.FC<QuickViewProps> = ({ openWindow }) => {
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '6px' }}>
                 <div style={{ fontWeight: 'bold', fontSize: '14px', color: '#000080' }}>
+                  {proj.featured ? '★ ' : ''}
                   {proj.name}
                 </div>
                 <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap', alignItems: 'center' }}>
+                  {proj.featured && (
+                    <span style={{ fontSize: '10px', padding: '1px 5px', fontWeight: 'bold', backgroundColor: '#e7f5ff', color: '#000080', border: '1px solid #000080' }}>
+                      Main Research
+                    </span>
+                  )}
                   <span style={{ fontSize: '10px', padding: '1px 5px', backgroundColor: '#dfdfdf', border: '1px solid #808080' }}>
                     {proj.category}
                   </span>
@@ -159,6 +165,12 @@ const QuickView: React.FC<QuickViewProps> = ({ openWindow }) => {
               {proj.publication && (
                 <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#5f3dc4' }}>
                   📄 {proj.publication}
+                </div>
+              )}
+
+              {proj.note && (
+                <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#862e9c' }}>
+                  🔒 {proj.note}
                 </div>
               )}
 

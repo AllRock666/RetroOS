@@ -11,9 +11,29 @@ export interface ProjectItem {
   highlights: string[];
   year?: string;
   publication?: string;
+  featured?: boolean;
+  note?: string;
 }
 
 export const projectsData: ProjectItem[] = [
+  {
+    id: 'associative-memory-qa',
+    name: 'Associative-Memory-QA',
+    category: 'AI & ML',
+    status: 'WIP',
+    language: 'Python',
+    difficulty: 'HARD',
+    repo: 'https://github.com/AllRock666/Associative-Memory-QA',
+    featured: true,
+    desc: 'Research study and RAG application testing whether modern Hopfield networks improve multi-hop and bitemporal legal retrieval.',
+    tech: 'Python, PyTorch, Sentence-Transformers, FastAPI, Streamlit, rank-bm25, MLflow',
+    highlights: [
+      'Benchmarked on HotpotQA, MuSiQue and 2WikiMultiHopQA with bootstrap confidence intervals and multiple-comparison correction',
+      'Reranked first hop beat the strongest baseline on All@10 retrieval rate: 85.0 vs 79.7, 37.0 vs 30.3 and 64.0 vs 60.7 (%) on the three datasets',
+      'Negative result: Hopfield soft readout gave no gain over hard argmax on All@10 (Holm p = 1.0 across all three datasets)'
+    ],
+    year: '2024'
+  },
   {
     id: 'decrypt',
     name: 'DeCrypt',
@@ -39,7 +59,7 @@ export const projectsData: ProjectItem[] = [
     status: 'WIP',
     language: 'Python',
     difficulty: 'EXTREME',
-    repo: '',
+    repo: 'https://github.com/AllRock666/veripoc',
     desc: 'Checks security scanner alerts by running proofs of concept in a Docker sandbox and judging them with deterministic oracles.',
     tech: 'Python, Docker, LLMs, OWASP ZAP, Nuclei, Semgrep',
     highlights: [
@@ -49,30 +69,13 @@ export const projectsData: ProjectItem[] = [
     ]
   },
   {
-    id: 'k8s-attack-path',
-    name: 'Kubernetes Attack Path Visualizer',
-    category: 'Security & Systems',
-    status: 'COMPLETE',
-    language: 'Python',
-    difficulty: 'EXTREME',
-    repo: 'https://github.com/AllRock666/Kubernetes-Attack-Path-Visualizer',
-    desc: 'Graph-based Kubernetes security CLI. Models cluster state as a directed acyclic graph using NetworkX, then runs BFS (blast radius), Dijkstra (shortest attack path), and DFS (cycle detection) to surface hidden multi-hop RBAC privilege escalation chains. Outputs an automated PDF Kill Chain Report with risk scores.',
-    tech: 'Python, NetworkX, Graph Theory (BFS/DFS/Dijkstra), Kubernetes API, ReportLab',
-    highlights: [
-      'Transforms raw cluster RBAC policies into interactive DAG representations',
-      'Surfaces multi-hop privilege escalation vectors before attackers can exploit them',
-      'Generates automated executive-ready PDF Kill Chain audit reports with CVSS risk scores'
-    ],
-    year: '2024'
-  },
-  {
     id: 'caneccs-mlops',
     name: 'CaneCCS-MLOps',
     category: 'AI & ML',
     status: 'COMPLETE',
     language: 'Python',
     difficulty: 'HARD',
-    repo: '',
+    repo: 'https://github.com/AllRock666/CaneCCS-MLOps-Sugarcane-CCS-Prediction-with-a-CI-CD-Pipeline-and-ML-Monitoring',
     desc: 'End-to-end MLOps pipeline that predicts Commercial Cane Sugar % for sugarcane batches, trained on synthetic weighbridge-lab data.',
     tech: 'scikit-learn, Flask, MLflow, Evidently, Jenkins, Docker, Prometheus, Grafana',
     highlights: [
@@ -88,7 +91,7 @@ export const projectsData: ProjectItem[] = [
     status: 'COMPLETE',
     language: 'Python / JavaScript',
     difficulty: 'HARD',
-    repo: '',
+    repo: 'https://github.com/AllRock666/FloorViz',
     desc: 'Turns 2D floor plans (DXF, images, PDF) into interactive 3D models with browser and VR walkthroughs.',
     tech: 'Python, FastAPI, OpenCV, ezdxf, Three.js, WebXR, Docker',
     highlights: [
@@ -104,7 +107,7 @@ export const projectsData: ProjectItem[] = [
     status: 'WIP',
     language: 'Dart',
     difficulty: 'HARD',
-    repo: 'https://github.com/AllRock666/Scholia',
+    repo: '',
     desc: 'Offline study reader for Android: clip web pages, read them with math and code, annotate and revise.',
     tech: 'Flutter, Dart, Riverpod, Drift, SQLite FTS5',
     highlights: [
@@ -121,12 +124,12 @@ export const projectsData: ProjectItem[] = [
     language: 'JavaScript / Python',
     difficulty: 'HARD',
     repo: 'https://github.com/AllRock666/MemoAI',
-    desc: '🧠 An AI-powered Alzheimer’s memory companion designed for patients and caregivers. Features include voice/text natural interaction, semantic memory retrieval via vector databases, cognitive anomaly detection, multilingual conversational support, caregiver dashboards, and structured patient data collection.',
-    tech: 'React Native, FastAPI, Groq LLMs, ChromaDB, Whisper API, Vector Embeddings',
+    desc: '🧠 An AI-powered Alzheimer’s memory companion designed for patients and caregivers. Features include voice/text interaction, semantic memory retrieval via ChromaDB, sliding-window cognitive anomaly detection, multilingual support (English, Hindi, Marathi), caregiver Telegram alerts via n8n, and JSONL patient data export.',
+    tech: 'React Native, Expo, FastAPI, Groq LLMs, Whisper, LLaVA, ChromaDB, n8n',
     highlights: [
-      'Real-time low-latency voice assistance powered by Groq LPU inference',
-      'Semantic long-term memory retrieval using ChromaDB vector database',
-      'Proactive cognitive anomaly and mood degradation detection alerts for caregivers'
+      'Voice and text interaction backed by Groq Llama-3.1-70B, Whisper STT, and LLaVA photo memory extraction',
+      'Semantic memory and people graph stored in ChromaDB with structured JSONL session export for fine-tuning',
+      'Sliding-window cognitive anomaly detection with score-gated Telegram caregiver alerts via n8n'
     ],
     year: '2024'
   },
@@ -138,29 +141,12 @@ export const projectsData: ProjectItem[] = [
     language: 'Python',
     difficulty: 'HARD',
     repo: 'https://github.com/AllRock666/CertiWipe',
-    desc: 'An advanced Storage Analyzer & Secure Erasure Verification Tool. Provides cryptographic drive wiping compliant with NIST SP 800-88 Rev. 1 sanitization standards. Automatically generates cryptographically signed (RSA-2048 / SHA-256) tamper-proof digital certificates. Includes both a Tkinter GUI and a Flask-based verification server.',
-    tech: 'Python, Cryptography (RSA-2048, SHA-256), Flask, Tkinter, Low-Level Storage I/O',
+    desc: 'Storage Analyzer & Erasure Verification Tool providing drive sanitization compliant with NIST SP 800-88 Rev. 1. Generates RSA-2048 / SHA-256 signed digital erasure certificates (JSON and QR-coded PDF), with a Tkinter GUI and a Flask + SQLite verification server.',
+    tech: 'Python, Cryptography (RSA-2048, SHA-256), Flask, SQLite, Tkinter, ReportLab',
     highlights: [
-      'NIST SP 800-88 Rev. 1 compliant multi-pass storage sector sanitization',
-      'Automated RSA-2048 digital signature generation for non-repudiation proof of wipe',
-      'Standalone verification server validating certificate integrity and cryptographic checksums'
-    ],
-    year: '2024'
-  },
-  {
-    id: 'associative-memory-qa',
-    name: 'Associative-Memory-QA',
-    category: 'AI & ML',
-    status: 'WIP',
-    language: 'Python',
-    difficulty: 'HARD',
-    repo: 'https://github.com/AllRock666/Associative-Memory-QA',
-    desc: 'A research-grade question-answering system replacing traditional vector RAG with energy-minimization-based associative memory retrieval. Built using Modern Hopfield Networks for querying long, complex documents with high noise tolerance, multi-query fusion, query expansion, and an interactive Streamlit UI.',
-    tech: 'Python, PyTorch, Modern Hopfield Networks, Energy Models, Streamlit, NLP',
-    highlights: [
-      'Substitutes heuristic cosine RAG with continuous energy-minimization Hopfield dynamics',
-      'Exceptional noise resistance and robust retrieval over long context documents',
-      'Multi-query fusion engine with real-time energy landscape visualization'
+      'NIST SP 800-88 Rev. 1 media sanitization with graphical storage heatmap analysis in Tkinter',
+      'Generates RSA-2048 / SHA-256 signed erasure certificates in JSON and QR-coded PDF formats',
+      'Flask + SQLite verification server enabling third-party QR verification of wipe certificates'
     ],
     year: '2024'
   },
@@ -172,14 +158,14 @@ export const projectsData: ProjectItem[] = [
     language: 'Python',
     difficulty: 'EXTREME',
     repo: 'https://github.com/AllRock666/CapsNETProject',
-    desc: 'Implementation and rigorous empirical experiments with Capsule Networks (CapsNet) with Dynamic Routing between capsules for advanced spatial image recognition. Designed to overcome the affine transformation and spatial relationship blindness of standard Convolutional Neural Networks.',
-    tech: 'Python, PyTorch / TensorFlow, Capsule Networks, Dynamic Routing, Computer Vision',
+    desc: 'Viewpoint-invariant 3D object reconstruction from multi-view 2D images using PyTorch Capsule Networks with dynamic routing and a 3D convolutional voxel decoder exporting Wavefront .obj meshes via Marching Cubes.',
+    tech: 'Python, PyTorch, Capsule Networks, Dynamic Routing, ConvTranspose3d, scikit-image',
     highlights: [
-      'Custom implementation of Sabour & Hinton dynamic routing algorithm',
-      'Vector output capsules preserving equivariance, position, scale, and orientation',
-      'Comprehensive benchmark analysis against traditional CNNs under affine perturbations'
+      'MultiViewEncoder fuses 2D view capsules via norm-based attention into a 32³ or 64³ 3D voxel decoder',
+      'Diagnosed capsule collapse in the initial 5-epoch checkpoint (0.7261 val IoU) and fixed dynamic routing with LayerNorm before Squash',
+      'Controlled synthetic benchmarks: 1.0000 IoU on rotated 3-class shapes and 0.7286 vs 0.7123 CNN-Attention IoU on pose/scale generalization'
     ],
-    year: '2023'
+    year: '2026'
   },
   {
     id: 'rpg-engine',
@@ -189,12 +175,12 @@ export const projectsData: ProjectItem[] = [
     language: 'Java',
     difficulty: 'MEDIUM',
     repo: 'https://github.com/AllRock666/tile-based-rpg-engine',
-    desc: 'A robust 2D top-down tile-based RPG engine built from scratch in Java without third-party game frameworks. Features include a deterministic tile-grid movement system, stateful autonomous NPC AI, real-time collision detection, smooth camera scrolling with deadzones, and interactive environmental triggers.',
-    tech: 'Java, Swing/AWT, 2D Graphics Engine, OOP Architecture, Custom Game Loop',
+    desc: 'A Java 2D top-down RPG built with javax.swing featuring tile-based movement, randomized NPC wandering AI, centralized collision detection, player-centered camera scrolling, and interactable world objects.',
+    tech: 'Java, Swing, OOP',
     highlights: [
-      'Custom 60 FPS fixed-timestep game loop with interpolation rendering',
-      'Grid coordinate collision resolution with tilemap layer rendering',
-      'Autonomous NPC patrol algorithms and extensible entity-component architecture'
+      '60 FPS delta-time game loop inside a JPanel Runnable thread',
+      '50x50 world tilemap renderer drawing only tiles visible inside the player viewport',
+      'Centralized tile/object collision checks with Entity and SuperObject inheritance hierarchies'
     ],
     year: '2023'
   },
@@ -203,50 +189,17 @@ export const projectsData: ProjectItem[] = [
     name: 'Proof of Physical Capture',
     category: 'Security & Systems',
     status: 'WIP',
-    language: 'Hardware / Software',
-    difficulty: 'HARD',
-    repo: 'https://github.com/AllRock666/Proof-of-Physical-Capture',
-    desc: 'An experimental security protocol exploring physical capture proofs and cryptographic sensor verification. Focuses on tightly coupling embedded hardware constraints with software validation protocols to guarantee that a hardware device is physically present, un-spoofed, and untampered.',
-    tech: 'Hardware/Software Co-design, C++, Embedded Systems, Cryptographic Attestation',
+    language: 'Python / Verilog',
+    difficulty: 'EXTREME',
+    repo: '',
+    note: 'code not yet public',
+    desc: 'Python software emulation and synthesizable Verilog RTL for an in-sensor cryptographic pipeline performing per-frame ECDSA P-256 signing using a CMOS pixel fixed-pattern-noise PUF.',
+    tech: 'Python, Verilog RTL, ECDSA P-256, SHA-256, PUF, Montgomery Ladder',
     highlights: [
-      'Hardware-bound cryptographic challenge-response validation protocol',
-      'Anti-tamper sensor fusion detecting physical intrusion and probing attacks',
-      'Zero-trust hardware attestation pipeline for remote environments'
+      'Bit-accurate Python emulation of PUF key derivation from pixel fixed-pattern noise, pipelined SHA-256 hashing, and constant-time Montgomery ladder ECDSA P-256 signing',
+      'Synthesizable Verilog RTL modules (solinas_alu.v, ecdsa_point_math.v, ecdsa_engine_top.v, sha256_core.v) with verification testbenches',
+      'Implements Solinas prime modulo reduction and scalar blinding for NIST P-256 side-channel mitigation'
     ],
-    year: '2024'
-  },
-  {
-    id: 'campaign-poster-generator',
-    name: 'Campaign Poster Generator',
-    category: 'AI & ML',
-    status: 'COMPLETE',
-    language: 'Python',
-    difficulty: 'MEDIUM',
-    repo: 'https://github.com/AllRock666/Geminiapi',
-    desc: 'An AI-powered automated marketing campaign and promotional poster generator leveraging Google Gemini multimodal models. Built with Streamlit for an interactive, rapid-prototyping interface allowing businesses to produce branded creatives and promotional copy in seconds.',
-    tech: 'Python, Google Gemini API, Streamlit, Multimodal AI, Pillow',
-    highlights: [
-      'Dynamic multi-modal prompt engineering leveraging Google Gemini Pro / Flash',
-      'Real-time graphic layout generation and high-resolution typography synthesis',
-      'Interactive parameter controls for tone, brand guidelines, and visual styles'
-    ],
-    year: '2024'
-  },
-  {
-    id: 'plaxonic',
-    name: 'Plaxonic Technical Services',
-    category: 'Web & Mobile',
-    status: 'COMPLETE',
-    language: 'TypeScript',
-    difficulty: 'MEDIUM',
-    repo: 'https://github.com/AllRock666/yash-bhai',
-    desc: 'A modern, minimalistic production web platform developed for Plaxonic Technical Services — a women-led IT staffing, managed services, and RPA automation enterprise. Features mobile-first responsive architecture, fluid micro-interactions, modern typography, and strict WCAG AA accessibility compliance.',
-    tech: 'Next.js, React, TypeScript, Tailwind CSS, Radix UI, Framer Motion',
-    highlights: [
-      'Performant server-side rendering (SSR) with 100/100 Lighthouse performance metrics',
-      'Accessible Radix UI primitives with WCAG AA compliance and smooth micro-interactions',
-      'Modular enterprise architecture designed for seamless client content updates'
-    ],
-    year: '2024'
+    year: '2026'
   }
 ];

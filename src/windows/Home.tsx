@@ -212,8 +212,7 @@ const Home: React.FC<HomeProps> = ({ openWindow }) => {
         <b>Current Status:</b>
         <ul style={{ paddingLeft: '20px', margin: '4px 0 0 0', lineHeight: '1.4' }}>
           <li>Building resilient low-level software & AI tools</li>
-          <li>Researching Kubernetes RBAC security & attack path visualizers</li>
-          <li>Studying energy-based Hopfield associative memory retrieval</li>
+          <li>Researching modern Hopfield associative memory &amp; bitemporal RAG</li>
           <li>Refining this Neocities retro desktop portfolio</li>
         </ul>
       </div>
