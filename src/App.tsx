@@ -2,9 +2,12 @@ import React, { useState, useEffect } from 'react';
 import DraggableWindow from './components/DraggableWindow/DraggableWindow';
 import Taskbar from './components/Taskbar/Taskbar';
 import BootSequence from './components/BootSequence/BootSequence';
+import Win98Dialog from './components/Win98Dialog/Win98Dialog';
 
 // Kernel imports
 import { Kernel } from './os/Kernel';
+import { openVFSNode } from './os/openFile';
+import type { VFSNode } from './os/VFS';
 import { useWindows } from './os/useOS';
 
 import './App.css';
@@ -47,7 +50,8 @@ const App: React.FC = () => {
   
   const [booting, setBooting] = useState(true);
   const [scale, setScale] = useState(1);
-  const [desktopNodes, setDesktopNodes] = useState<any[]>([]);
+  const [desktopNodes, setDesktopNodes] = useState<VFSNode[]>([]);
+  const [desktopError, setDesktopError] = useState<string | null>(null);
 
   const loadDesktop = () => {
     try {
@@ -97,28 +101,10 @@ const App: React.FC = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const handleIconDoubleClick = (node: any) => {
-    if (node.type === 'shortcut') {
-      const targetString = node.content.replace('shortcut:', '').trim();
-      // Split by space for basic argument parsing
-      const [executable, ...args] = targetString.split(' ');
-      Kernel.processes.launch(executable, args.length > 0 ? args : undefined);
-    } else if (node.type === 'folder') {
-      Kernel.processes.launch('EXPLORER.EXE', [node.metadata.path]);
-    } else {
-      // Check if this file is actually a registered executable (e.g. ABOUT.TXT)
-      if (Kernel.apps.get(node.metadata.name)) {
-        Kernel.processes.launch(node.metadata.name);
-      } else {
-        // Find association in Registry for normal files
-        const ext = node.metadata.extension ? `.${node.metadata.extension}` : '';
-        const assoc = Kernel.registry.getValue('HKLM\\Software\\Classes', ext.toLowerCase());
-        if (assoc && typeof assoc === 'string') {
-          Kernel.processes.launch(assoc, [node.metadata.path]);
-        } else {
-          Kernel.processes.launch('NOTEPAD.EXE', [node.metadata.path]);
-        }
-      }
+  const handleIconDoubleClick = (node: VFSNode) => {
+    const result = openVFSNode(node);
+    if (!result.ok && result.error) {
+      setDesktopError(result.error);
     }
   };
 
@@ -191,6 +177,13 @@ const App: React.FC = () => {
           );
         })}
         <Taskbar />
+        {desktopError && (
+          <Win98Dialog
+            title="RetroOS Desktop"
+            message={desktopError}
+            onClose={() => setDesktopError(null)}
+          />
+        )}
       </div>
     </div>
   );

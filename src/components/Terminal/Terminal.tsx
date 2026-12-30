@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import './Terminal.css';
 import { useOS } from '../../os/useOS';
+import { openVFSNode } from '../../os/openFile';
 
 interface TerminalProps {
   onCommand?: (command: string) => void;
@@ -133,11 +134,13 @@ const Terminal: React.FC<TerminalProps> = ({ onCommand }) => {
           const fullCmd = args[0].toUpperCase().endsWith('.EXE') ? args[0].toUpperCase() : args[0].toUpperCase() + '.EXE';
           const apps = os.apps.getAll().map(a => a.executable.toUpperCase());
 
+          const targetNode = os.fs.getNode(resolvePath(args[0]));
           if (apps.includes(fullCmd)) {
             os.processes.launch(fullCmd, args.slice(1));
             output = `Launching ${fullCmd}...`;
-          } else if (os.fs.getNode(resolvePath(args[0]))) {
-            os.processes.launch('EXPLORER.EXE', [resolvePath(args[0])]);
+          } else if (targetNode) {
+            const res = openVFSNode(targetNode);
+            output = res.ok ? `Opening ${targetNode.metadata.name}...` : (res.error || 'Unable to open file.');
           } else {
             output = `'${command}' is not recognized as an internal or external command, operable program or batch file.`;
           }

@@ -132,8 +132,7 @@ const HomePage: React.FC = () => {
             <div style={{ padding: '8px' }}>
               <div className="neo-sunken" style={{ fontSize: '13px', lineHeight: 1.55 }}>
                 <p style={{ marginTop: 0 }}>
-                  Computer Science student in Kolhapur who enjoys building software close to the operating system—spanning
-                  cybersecurity, reverse engineering, distributed systems, AI systems, and low-level engineering.
+                  I like knowing what happens underneath the software I build. I&apos;m a Data Science engineering student in Kolhapur, drawn to the layers close to the operating system: security, reverse engineering, distributed systems and low-level programming, along with the AI systems built on top of them.
                 </p>
                 <ul style={{ margin: '8px 0 0 0', paddingLeft: '18px' }}>
                   <li><b>Education:</b> B.Tech CSE (Data Science), KIT College of Engineering, Kolhapur (2023–present, CGPA 8.76/10)</li>

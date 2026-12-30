@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useOS } from '../os/useOS';
+import { openVFSNode } from '../os/openFile';
+import type { VFSNode } from '../os/VFS';
+import Win98Dialog from '../components/Win98Dialog/Win98Dialog';
 
 // Basic icons for Explorer
 const FolderIcon = () => (
@@ -23,15 +26,16 @@ const Explorer: React.FC<{ args?: string[] }> = ({ args }) => {
   const os = useOS();
   const initialPath = args && args.length > 0 ? args[0] : 'C:\\';
   const [currentPath, setCurrentPath] = useState(initialPath);
-  const [nodes, setNodes] = useState<any[]>([]);
+  const [nodes, setNodes] = useState<VFSNode[]>([]);
+  const [dialogError, setDialogError] = useState<string | null>(null);
 
   useEffect(() => {
     try {
       const dirNodes = os.fs.readDir(currentPath);
       setNodes(dirNodes);
-    } catch (e) {
-      console.error(e);
+    } catch (e: any) {
       setNodes([]);
+      setDialogError(e?.message || `Cannot open "${currentPath}".`);
     }
   }, [currentPath, os]);
 
@@ -47,32 +51,14 @@ const Explorer: React.FC<{ args?: string[] }> = ({ args }) => {
     handleNavigate(newPath);
   };
 
-  const handleDoubleClick = (node: any) => {
-    if (node.type === 'folder') {
-      handleNavigate(node.metadata.path);
-    } else if (node.type === 'shortcut') {
-      const target = node.content.replace('shortcut:', '');
-      os.processes.launch(target);
-    } else if (node.type === 'executable') {
-      os.processes.launch(node.metadata.name);
-    } else {
-      // Find association in Registry
-      const ext = node.metadata.extension ? `.${node.metadata.extension}` : '';
-      const lowerExt = ext.toLowerCase();
-      const associatedApp = os.registry.getValue('HKLM\\Software\\Classes', lowerExt) as string;
-      
-      if (associatedApp) {
-        os.processes.launch(associatedApp, [node.metadata.path]);
-      } else if (['.txt', '.log', '.cfg', '.dat', '.htm', '.sys'].includes(lowerExt)) {
-        os.processes.launch('NOTEPAD.EXE', [node.metadata.path]);
-      } else {
-        const dbg = Object.keys(os.registry.exportState()['HKLM']?.subkeys['Software']?.subkeys['Classes']?.values || {}).join(',');
-        alert(`No application associated with ${ext} files. Registry has: ${dbg}`);
-      }
+  const handleDoubleClick = (node: VFSNode) => {
+    const result = openVFSNode(node, handleNavigate);
+    if (!result.ok && result.error) {
+      setDialogError(result.error);
     }
   };
 
-  const renderIcon = (node: any) => {
+  const renderIcon = (node: VFSNode) => {
     if (node.type === 'folder') return <FolderIcon />;
     if (node.type === 'executable' || node.type === 'shortcut') return <ExeIcon />;
     return <FileIcon />;
@@ -80,39 +66,45 @@ const Explorer: React.FC<{ args?: string[] }> = ({ args }) => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', backgroundColor: '#fff', border: 'inset 2px' }}>
-      
       {/* Toolbar */}
       <div style={{ backgroundColor: '#c0c0c0', borderBottom: 'outset 2px', padding: '4px', display: 'flex', gap: '4px', alignItems: 'center' }}>
         <button onClick={handleNavigateUp} disabled={currentPath === 'C:\\'} style={{ display: 'flex', alignItems: 'center' }}>
           <span style={{ fontSize: '16px', marginRight: '4px' }}>📁</span> Up
         </button>
         <span style={{ marginLeft: '10px', fontWeight: 'bold' }}>Address:</span>
-        <input 
-          type="text" 
-          value={currentPath} 
-          readOnly 
-          style={{ flexGrow: 1, padding: '2px', border: 'inset 2px' }} 
+        <input
+          type="text"
+          value={currentPath}
+          readOnly
+          style={{ flexGrow: 1, padding: '2px', border: 'inset 2px' }}
         />
       </div>
 
       {/* Main View */}
       <div style={{ flexGrow: 1, overflowY: 'auto', padding: '10px', display: 'flex', flexWrap: 'wrap', alignContent: 'flex-start', gap: '10px' }}>
         {nodes.map(node => (
-          <div 
-            key={node.metadata.name} 
+          <div
+            key={node.metadata.name}
             onDoubleClick={() => handleDoubleClick(node)}
             onTouchEnd={() => handleDoubleClick(node)}
-            style={{ 
-              width: '80px', 
-              display: 'flex', 
-              flexDirection: 'column', 
-              alignItems: 'center', 
-              textAlign: 'center', 
+            style={{
+              width: '80px',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              textAlign: 'center',
               cursor: 'default',
-              padding: '4px'
+              padding: '4px',
+              color: '#000'
             }}
-            onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#000080'}
-            onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
+            onMouseOver={(e) => {
+              e.currentTarget.style.backgroundColor = '#000080';
+              e.currentTarget.style.color = '#ffffff';
+            }}
+            onMouseOut={(e) => {
+              e.currentTarget.style.backgroundColor = 'transparent';
+              e.currentTarget.style.color = '#000000';
+            }}
           >
             <div style={{ pointerEvents: 'none' }}>{renderIcon(node)}</div>
             <div style={{ marginTop: '4px', fontSize: '12px', wordBreak: 'break-word', pointerEvents: 'none' }}>
@@ -124,11 +116,19 @@ const Explorer: React.FC<{ args?: string[] }> = ({ args }) => {
           <div style={{ color: '#808080', fontStyle: 'italic', padding: '10px' }}>This folder is empty.</div>
         )}
       </div>
-      
+
       {/* Status Bar */}
       <div style={{ backgroundColor: '#c0c0c0', borderTop: 'outset 2px', padding: '2px 5px', fontSize: '12px' }}>
         {nodes.length} object(s)
       </div>
+
+      {dialogError && (
+        <Win98Dialog
+          title="Windows Explorer"
+          message={dialogError}
+          onClose={() => setDialogError(null)}
+        />
+      )}
     </div>
   );
 };

@@ -24,14 +24,19 @@ class IconRegistry {
     this.registerExtension('exe', 'executable');
     this.registerExtension('bat', 'executable');
     this.registerExtension('txt', 'text');
+    this.registerExtension('todo', 'text');
     this.registerExtension('log', 'log');
     this.registerExtension('md', 'markdown');
     this.registerExtension('ini', 'configuration');
     this.registerExtension('cfg', 'configuration');
     this.registerExtension('sys', 'system');
+    this.registerExtension('dat', 'binary');
+    this.registerExtension('db', 'binary');
     this.registerExtension('png', 'image');
     this.registerExtension('bmp', 'image');
     this.registerExtension('url', 'shortcut');
+    this.registerExtension('htm', 'shortcut');
+    this.registerExtension('fld', 'folder');
     this.registerExtension('reg', 'registry');
   }
 

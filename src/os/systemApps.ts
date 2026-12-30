@@ -61,8 +61,9 @@ export function registerSystemApps() {
     const desktopNodes = osVFS.readDir(DESKTOP_PATH);
     for (const node of desktopNodes) {
       const isSeededShortcut =
-        node.type === 'shortcut' ||
-        (typeof node.content === 'string' && node.content.startsWith('shortcut:'));
+        node.metadata.owner !== 'USER' &&
+        (node.type === 'shortcut' ||
+          (typeof node.content === 'string' && node.content.startsWith('shortcut:')));
       if (isSeededShortcut) {
         osVFS.deleteNode(node.metadata.path);
       }
@@ -89,11 +90,17 @@ export function registerSystemApps() {
       }
     });
 
-    osVFS.writeFile(`${DESKTOP_PATH}\\${app.exec}`, `shortcut:${app.exec}`);
+    const shortcutPath = `${DESKTOP_PATH}\\${app.exec}`;
+    if (osVFS.getNode(shortcutPath)?.metadata.owner !== 'USER') {
+      osVFS.writeFile(shortcutPath, `shortcut:${app.exec}`);
+    }
   }
 
   // Direct shortcut to browse C:\Projects in Explorer
-  osVFS.writeFile(`${DESKTOP_PATH}\\Projects.fld`, `shortcut:EXPLORER.EXE C:\\Projects`);
+  const projectsFolderShortcut = `${DESKTOP_PATH}\\Projects.fld`;
+  if (osVFS.getNode(projectsFolderShortcut)?.metadata.owner !== 'USER') {
+    osVFS.writeFile(projectsFolderShortcut, `shortcut:EXPLORER.EXE C:\\Projects`);
+  }
 
   // Persist refreshed seeded files and bump seed version if needed
   if (osPersistence.needsSeedRefresh()) {

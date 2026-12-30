@@ -132,10 +132,18 @@ class VirtualFileSystem {
 
     const extMatch = fileName.match(/\.([a-zA-Z0-9]+)$/);
     const ext = extMatch ? extMatch[1] : '';
+    const isShortcut = typeof content === 'string' && content.startsWith('shortcut:');
+    const resolvedType: FileType = isShortcut
+      ? 'shortcut'
+      : ext.toLowerCase() === 'exe'
+      ? 'executable'
+      : 'file';
 
     if (parent.children[fileName]) {
       // Update existing
+      parent.children[fileName].type = resolvedType;
       parent.children[fileName].content = content;
+      parent.children[fileName].metadata.extension = ext;
       parent.children[fileName].metadata.modified = Date.now();
       if (metadataUpdates) {
         parent.children[fileName].metadata = { ...parent.children[fileName].metadata, ...metadataUpdates };
@@ -143,9 +151,9 @@ class VirtualFileSystem {
     } else {
       // Create new
       parent.children[fileName] = {
-        type: ext === 'exe' ? 'executable' : 'file',
+        type: resolvedType,
         metadata: {
-          ...this.createMetadata(fileName, ext, path, 'file'),
+          ...this.createMetadata(fileName, ext, path, resolvedType),
           ...metadataUpdates
         },
         content
@@ -200,7 +208,7 @@ class VirtualFileSystem {
   }
 
   public saveFile(path: string, content: any): boolean {
-    this.writeFile(path, content);
+    this.writeFile(path, content, { owner: 'USER' });
     osEventBus.emit('VFS_CHANGED', { path });
     return true;
   }

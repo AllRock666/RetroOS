@@ -25,12 +25,18 @@ class OSRegistry {
 
     this.createKey('HKLM\\Software\\Classes');
     this.setValue('HKLM\\Software\\Classes', '.txt', 'NOTEPAD.EXE');
-    this.setValue('HKLM\\Software\\Classes', '.exe', 'AppLauncher');
+    this.setValue('HKLM\\Software\\Classes', '.todo', 'NOTEPAD.EXE');
+    this.setValue('HKLM\\Software\\Classes', '.md', 'NOTEPAD.EXE');
+    this.setValue('HKLM\\Software\\Classes', '.reg', 'NOTEPAD.EXE');
     this.setValue('HKLM\\Software\\Classes', '.log', 'NOTEPAD.EXE');
     this.setValue('HKLM\\Software\\Classes', '.cfg', 'NOTEPAD.EXE');
+    this.setValue('HKLM\\Software\\Classes', '.ini', 'NOTEPAD.EXE');
     this.setValue('HKLM\\Software\\Classes', '.dat', 'NOTEPAD.EXE');
     this.setValue('HKLM\\Software\\Classes', '.htm', 'NOTEPAD.EXE');
     this.setValue('HKLM\\Software\\Classes', '.sys', 'NOTEPAD.EXE');
+    this.setValue('HKLM\\Software\\Classes', '.db', 'NOTEPAD.EXE');
+    this.setValue('HKLM\\Software\\Classes', '.fld', 'NOTEPAD.EXE');
+    this.setValue('HKLM\\Software\\Classes', '.exe', 'AppLauncher');
   }
 
   private getKeyNode(path: string): RegistryKey | null {
@@ -73,7 +79,17 @@ class OSRegistry {
   public getValue(path: string, name: string): RegistryValue | undefined {
     const key = this.getKeyNode(path);
     if (!key) return undefined;
-    return key.values[name];
+    if (name in key.values) return key.values[name];
+    const lowerName = name.toLowerCase();
+    const matchedKey = Object.keys(key.values).find((k) => k.toLowerCase() === lowerName);
+    return matchedKey ? key.values[matchedKey] : undefined;
+  }
+
+  public getFileAssociation(extension: string): string | undefined {
+    const normalized = extension.startsWith('.') ? extension.toLowerCase() : `.${extension.toLowerCase()}`;
+    if (!normalized || normalized === '.') return undefined;
+    const assoc = this.getValue('HKLM\\Software\\Classes', normalized);
+    return typeof assoc === 'string' ? assoc : undefined;
   }
 
   public getSubkeys(path: string): string[] {
