@@ -6,14 +6,18 @@ export interface SkillGroup {
 export const skillsData: SkillGroup[] = [
   {
     group: 'Languages',
-    items: ['Python', 'C++', 'Java', 'Rust', 'SQL'],
+    items: ['Python', 'TypeScript / JavaScript', 'Dart', 'Java', 'SQL (SQLite)'],
+  },
+  {
+    group: 'Frameworks & Tools',
+    items: ['PyTorch', 'scikit-learn', 'FastAPI', 'Flask', 'React', 'Flutter', 'Docker', 'Git'],
   },
   {
     group: 'Areas',
-    items: ['Cybersecurity', 'Web Development', 'Operating Systems', 'Reverse Engineering'],
+    items: ['AI & ML', 'Cybersecurity', 'Web & Mobile Development'],
   },
   {
-    group: 'Tools',
-    items: ['Git', 'Linux'],
+    group: 'Familiarity (Experimented / Learning)',
+    items: ['Rust', 'C++', 'Verilog RTL', 'Linux'],
   },
 ];
