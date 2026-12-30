@@ -85,8 +85,18 @@ const Explorer: React.FC<{ args?: string[] }> = ({ args }) => {
         {nodes.map(node => (
           <div
             key={node.metadata.name}
+            className="explorer-item"
+            role="button"
+            tabIndex={0}
+            aria-label={`Open ${node.metadata.name}`}
             onDoubleClick={() => handleDoubleClick(node)}
             onTouchEnd={() => handleDoubleClick(node)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleDoubleClick(node);
+              }
+            }}
             style={{
               width: '80px',
               display: 'flex',

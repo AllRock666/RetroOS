@@ -86,7 +86,6 @@ export function seedProjects() {
       `Project Name: ${proj.name}`,
       `Category: ${proj.category}`,
       `Status: ${proj.status}`,
-      `Difficulty: ${proj.difficulty}`,
       `Language: ${proj.language}`,
       `Tech Stack: ${proj.tech}`,
     ];

@@ -30,19 +30,6 @@ const Projects: React.FC = () => {
     return filteredProjects[0] || projectsData[0];
   }, [filteredProjects, selectedId]);
 
-  const getDifficultyColor = (diff: ProjectItem['difficulty']) => {
-    switch (diff) {
-      case 'BEGINNER':
-        return { bg: '#2b8a3e', text: '#ffffff' };
-      case 'MEDIUM':
-        return { bg: '#1971c2', text: '#ffffff' };
-      case 'HARD':
-        return { bg: '#d9480f', text: '#ffffff' };
-      case 'EXTREME':
-        return { bg: '#c92a2a', text: '#ffffff' };
-    }
-  };
-
   const getCategoryCount = (cat: string) => {
     if (cat === 'All') return projectsData.length;
     return projectsData.filter((p) => p.category === cat).length;
@@ -126,12 +113,11 @@ const Projects: React.FC = () => {
       </div>
 
       {/* Main Split View */}
-      <div style={{ display: 'flex', flex: 1, minHeight: 0, overflow: 'hidden' }}>
+      <div className="projects-split" style={{ flex: 1, minHeight: 0, overflow: 'hidden' }}>
         {/* Left Sidebar List */}
         <div
-          className="win98-sunken"
+          className="win98-sunken projects-sidebar"
           style={{
-            width: '260px',
             backgroundColor: '#ffffff',
             margin: '8px 0 8px 8px',
             overflowY: 'auto',
@@ -157,12 +143,21 @@ const Projects: React.FC = () => {
           <ul style={{ listStyleType: 'none', padding: 0, margin: 0, flex: 1, overflowY: 'auto' }}>
             {filteredProjects.map((p) => {
               const isSelected = p.id === currentProject.id;
-              const diffColor = getDifficultyColor(p.difficulty);
 
               return (
                 <li
                   key={p.id}
+                  className="project-list-item"
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={isSelected}
                   onClick={() => setSelectedId(p.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedId(p.id);
+                    }
+                  }}
                   style={{
                     cursor: 'pointer',
                     padding: '6px 8px',
@@ -205,17 +200,9 @@ const Projects: React.FC = () => {
 
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '10px' }}>
                     <span style={{ color: isSelected ? '#cce0ff' : '#666666' }}>{p.language}</span>
-                    <span
-                      style={{
-                        fontSize: '9px',
-                        padding: '0 4px',
-                        borderRadius: '2px',
-                        backgroundColor: isSelected ? 'rgba(255,255,255,0.2)' : diffColor.bg,
-                        color: isSelected ? '#ffffff' : diffColor.text
-                      }}
-                    >
-                      {p.difficulty}
-                    </span>
+                    {p.year && (
+                      <span style={{ color: isSelected ? '#cce0ff' : '#666666' }}>{p.year}</span>
+                    )}
                   </div>
                 </li>
               );
@@ -331,18 +318,6 @@ const Projects: React.FC = () => {
                 >
                   {currentProject.status === 'COMPLETE' ? '✔ COMPLETED' : '⚡ IN PROGRESS'}
                 </span>
-                <span
-                  style={{
-                    fontSize: '11px',
-                    fontWeight: 'bold',
-                    padding: '2px 8px',
-                    backgroundColor: getDifficultyColor(currentProject.difficulty).bg,
-                    color: '#ffffff',
-                    border: '1px solid #000'
-                  }}
-                >
-                  {currentProject.difficulty}
-                </span>
               </div>
             </div>
 
@@ -395,7 +370,7 @@ const Projects: React.FC = () => {
                   </tr>
                 )}
                 {currentProject.repo && (
-                  <tr>
+                  <tr style={{ borderBottom: currentProject.detailUrl ? '1px solid #eaeaea' : 'none' }}>
                     <td style={{ padding: '6px 10px', fontWeight: 'bold', color: '#000080' }}>Repository:</td>
                     <td style={{ padding: '6px 10px' }}>
                       <a
@@ -405,6 +380,19 @@ const Projects: React.FC = () => {
                         style={{ color: '#0000ee', textDecoration: 'underline', wordBreak: 'break-all' }}
                       >
                         {currentProject.repo}
+                      </a>
+                    </td>
+                  </tr>
+                )}
+                {currentProject.detailUrl && (
+                  <tr>
+                    <td style={{ padding: '6px 10px', fontWeight: 'bold', color: '#000080' }}>Case Study:</td>
+                    <td style={{ padding: '6px 10px' }}>
+                      <a
+                        href={currentProject.detailUrl}
+                        style={{ color: '#0000ee', textDecoration: 'underline', fontWeight: 'bold' }}
+                      >
+                        Read Problem, Architecture &amp; Results →
                       </a>
                     </td>
                   </tr>
@@ -456,34 +444,56 @@ const Projects: React.FC = () => {
               </div>
             )}
 
-            {/* Action Buttons (only shown when repo exists) */}
-            {currentProject.repo && (
+            {/* Action Buttons */}
+            {(currentProject.repo || currentProject.detailUrl) && (
               <div style={{ display: 'flex', gap: '10px', marginTop: 'auto', paddingTop: '8px', flexWrap: 'wrap' }}>
-                <button
-                  className="win98-button"
-                  style={{
-                    padding: '6px 16px',
-                    fontWeight: 'bold',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px'
-                  }}
-                  onClick={() => window.open(currentProject.repo, '_blank')}
-                >
-                  <span>🐙</span> Open GitHub Repository
-                </button>
+                {currentProject.detailUrl && (
+                  <a
+                    href={currentProject.detailUrl}
+                    className="win98-button"
+                    style={{
+                      padding: '6px 14px',
+                      fontWeight: 'bold',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      textDecoration: 'none',
+                      color: '#000080'
+                    }}
+                  >
+                    📄 Read Case Study
+                  </a>
+                )}
 
-                <button
-                  className="win98-button"
-                  style={{ padding: '6px 12px' }}
-                  onClick={() => {
-                    navigator.clipboard.writeText(`git clone ${currentProject.repo}.git`);
-                    alert(`Copied to clipboard:\ngit clone ${currentProject.repo}.git`);
-                  }}
-                  title="Copy git clone command"
-                >
-                  📋 Copy Git Clone
-                </button>
+                {currentProject.repo && (
+                  <>
+                    <button
+                      className="win98-button"
+                      style={{
+                        padding: '6px 16px',
+                        fontWeight: 'bold',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px'
+                      }}
+                      onClick={() => window.open(currentProject.repo, '_blank')}
+                    >
+                      <span>🐙</span> Open GitHub Repository
+                    </button>
+
+                    <button
+                      className="win98-button"
+                      style={{ padding: '6px 12px' }}
+                      onClick={() => {
+                        navigator.clipboard.writeText(`git clone ${currentProject.repo}.git`);
+                        alert(`Copied to clipboard:\ngit clone ${currentProject.repo}.git`);
+                      }}
+                      title="Copy git clone command"
+                    >
+                      📋 Copy Git Clone
+                    </button>
+                  </>
+                )}
               </div>
             )}
           </div>

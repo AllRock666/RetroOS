@@ -25,6 +25,10 @@ const HomePage: React.FC = () => {
 
   return (
     <div className="neo-shell">
+      <a href="#main-content" className="neo-skip-link">
+        Skip to main content
+      </a>
+
       {/* Top Neocities Marquee Banner */}
       <div className="neo-marquee-wrap" aria-label="Site announcement">
         <div className="neo-marquee-track">
@@ -44,19 +48,30 @@ const HomePage: React.FC = () => {
               Niranjan Ambi
             </h1>
             <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#222' }}>
-              Systems, Cybersecurity, Low-level &amp; AI Engineer • B.Tech CSE (Data Science), KIT College of Engineering, Kolhapur
+              Data Science student building AI, security and systems projects
             </p>
           </div>
-          <a href="/os/" className="neo-btn neo-btn-primary">
-            🖥️ Enter RetroOS →
-          </a>
+          <div className="neo-header-actions">
+            {resumeAvailable && (
+              <a
+                href={RESUME_PDF_PATH}
+                download="Niranjan_Ambi_Resume.pdf"
+                className="neo-btn"
+              >
+                📄 Resume PDF
+              </a>
+            )}
+            <a href="/os/" className="neo-btn neo-btn-primary">
+              🖥️ Enter RetroOS →
+            </a>
+          </div>
         </div>
       </header>
 
       {/* Two-Column Sidebar + Main Layout */}
       <div className="neo-layout">
         {/* Sidebar */}
-        <aside>
+        <aside aria-label="Sidebar navigation and status">
           <div className="neo-box">
             <div className="neo-titlebar">
               <span>NAVIGATOR</span>
@@ -107,10 +122,6 @@ const HomePage: React.FC = () => {
                   <span>MADE WITH</span>
                   <span style={{ fontSize: '8px' }}>NOTEPAD</span>
                 </div>
-                <div className="neo-badge" style={{ background: '#1971c2', color: '#fff' }}>
-                  <span>W3C VALID</span>
-                  <span style={{ fontSize: '8px' }}>HTML 4.01</span>
-                </div>
                 <div className="neo-badge" style={{ background: '#000', color: '#ffe066', borderColor: '#ffe066' }}>
                   LINUX INSIDE
                 </div>
@@ -123,7 +134,7 @@ const HomePage: React.FC = () => {
         </aside>
 
         {/* Main Content */}
-        <main>
+        <main id="main-content">
           {/* Intro Section */}
           <section id="intro" className="neo-box">
             <div className="neo-titlebar">
@@ -167,6 +178,7 @@ const HomePage: React.FC = () => {
                         key={cat}
                         type="button"
                         className="neo-btn"
+                        aria-pressed={active}
                         onClick={() => setSelectedCategory(cat)}
                         style={{
                           fontSize: '11px',
@@ -231,7 +243,7 @@ const HomePage: React.FC = () => {
                       </p>
 
                       <ul style={{ margin: 0, paddingLeft: '16px', fontSize: '11px', color: '#222', lineHeight: 1.4 }}>
-                        {proj.highlights.map((h, i) => (
+                        {proj.highlights.slice(0, 2).map((h, i) => (
                           <li key={i}>{h}</li>
                         ))}
                       </ul>
@@ -242,11 +254,18 @@ const HomePage: React.FC = () => {
                         ))}
                       </div>
 
-                      {proj.repo && (
-                        <div style={{ marginTop: '4px' }}>
-                          <a href={proj.repo} target="_blank" rel="noreferrer" className="neo-btn" style={{ fontSize: '11px', padding: '3px 8px' }}>
-                            GitHub Repository ↗
-                          </a>
+                      {(proj.detailUrl || proj.repo) && (
+                        <div style={{ marginTop: '4px', display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                          {proj.detailUrl && (
+                            <a href={proj.detailUrl} className="neo-btn" style={{ fontSize: '11px', padding: '3px 8px', background: '#000080', color: '#ffff00' }}>
+                              Read Case Study →
+                            </a>
+                          )}
+                          {proj.repo && (
+                            <a href={proj.repo} target="_blank" rel="noreferrer" className="neo-btn" style={{ fontSize: '11px', padding: '3px 8px' }}>
+                              GitHub Repository ↗
+                            </a>
+                          )}
                         </div>
                       )}
                     </article>

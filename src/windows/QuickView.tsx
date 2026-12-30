@@ -179,7 +179,7 @@ const QuickView: React.FC<QuickViewProps> = ({ openWindow }) => {
               </p>
 
               <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '11px', color: '#222', lineHeight: '1.4' }}>
-                {proj.highlights.map((h, i) => (
+                {proj.highlights.slice(0, 2).map((h, i) => (
                   <li key={i}>{h}</li>
                 ))}
               </ul>
@@ -202,17 +202,28 @@ const QuickView: React.FC<QuickViewProps> = ({ openWindow }) => {
                   ))}
                 </div>
 
-                {proj.repo && (
-                  <a
-                    href={proj.repo}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="win98-button"
-                    style={{ fontSize: '11px', padding: '2px 8px', textDecoration: 'none', color: '#000' }}
-                  >
-                    GitHub ↗
-                  </a>
-                )}
+                <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                  {proj.detailUrl && (
+                    <a
+                      href={proj.detailUrl}
+                      className="win98-button"
+                      style={{ fontSize: '11px', padding: '2px 8px', textDecoration: 'none', color: '#000080', fontWeight: 'bold' }}
+                    >
+                      Case Study →
+                    </a>
+                  )}
+                  {proj.repo && (
+                    <a
+                      href={proj.repo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="win98-button"
+                      style={{ fontSize: '11px', padding: '2px 8px', textDecoration: 'none', color: '#000' }}
+                    >
+                      GitHub ↗
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
           ))}

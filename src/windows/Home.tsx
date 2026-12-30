@@ -68,7 +68,7 @@ const Home: React.FC<HomeProps> = ({ openWindow }) => {
         <div>
           <h2 style={{ margin: 0, fontSize: '18px', color: '#000080' }}>NIRANJAN AMBI</h2>
           <p style={{ margin: '2px 0 0 0', fontSize: '12px', color: '#333' }}>
-            Systems, Cybersecurity, Low-level & AI Engineer
+            Data Science student building AI, security and systems projects
           </p>
           <div style={{ fontSize: '11px', color: '#555', marginTop: '4px' }}>
             📍 Kolhapur, India | GitHub: <b>@AllRock666</b>

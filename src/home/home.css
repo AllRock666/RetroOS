@@ -6,6 +6,7 @@ html, body {
   margin: 0;
   padding: 0;
   min-height: 100%;
+  overflow-x: hidden;
   font-family: 'Tahoma', 'MS Sans Serif', 'Verdana', sans-serif;
   color: #000000;
   /* Pure CSS late-90s tiled starfield + pixel grid background */
@@ -17,6 +18,30 @@ html, body {
     linear-gradient(to bottom, rgba(0, 128, 128, 0.16) 1px, transparent 1px);
   background-size: 64px 64px, 96px 96px, 32px 32px, 32px 32px;
   background-position: 0 0, 28px 40px, 0 0, 0 0;
+}
+
+.neo-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 1000;
+  background: #ffff00;
+  color: #000080;
+  border: 2px solid #000000;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.neo-skip-link:focus {
+  left: 12px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #ffbf00;
+  outline-offset: 2px;
 }
 
 .neo-shell {
@@ -137,11 +162,68 @@ html, body {
   padding: 12px;
 }
 
+.neo-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.neo-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.neo-detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.neo-detail-table th,
+.neo-detail-table td {
+  border: 1px solid #808080;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.neo-detail-table th {
+  background: #dfdfdf;
+  color: #000080;
+  font-weight: bold;
+}
+
+.neo-detail-list {
+  margin: 6px 0 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.neo-detail-list li {
+  margin-bottom: 4px;
+}
+
 .neo-layout {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
   gap: 14px;
   align-items: start;
+}
+
+.neo-layout > *,
+.neo-box,
+.neo-sunken,
+.neo-table-scroll {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.neo-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .neo-sidebar-nav {
@@ -226,11 +308,11 @@ html, body {
 
 @media (max-width: 768px) {
   .neo-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .neo-projects-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

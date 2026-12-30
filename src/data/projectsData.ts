@@ -4,7 +4,6 @@ export interface ProjectItem {
   category: 'Security & Systems' | 'AI & ML' | 'Game Dev' | 'Web & Mobile';
   status: 'COMPLETE' | 'WIP';
   language: string;
-  difficulty: 'BEGINNER' | 'MEDIUM' | 'HARD' | 'EXTREME';
   repo: string;
   desc: string;
   tech: string;
@@ -13,6 +12,7 @@ export interface ProjectItem {
   publication?: string;
   featured?: boolean;
   note?: string;
+  detailUrl?: string;
 }
 
 export const projectsData: ProjectItem[] = [
@@ -22,8 +22,8 @@ export const projectsData: ProjectItem[] = [
     category: 'AI & ML',
     status: 'WIP',
     language: 'Python',
-    difficulty: 'HARD',
     repo: 'https://github.com/AllRock666/Associative-Memory-QA',
+    detailUrl: '/projects/associative-memory-qa/',
     featured: true,
     desc: 'Research study and RAG application testing whether modern Hopfield networks improve multi-hop and bitemporal legal retrieval.',
     tech: 'Python, PyTorch, Sentence-Transformers, FastAPI, Streamlit, rank-bm25, MLflow',
@@ -40,7 +40,6 @@ export const projectsData: ProjectItem[] = [
     category: 'Security & Systems',
     status: 'COMPLETE',
     language: 'Python',
-    difficulty: 'MEDIUM',
     repo: 'https://github.com/AllRock666/DeCrypt',
     publication: 'Published in IJSREM, April 2025',
     desc: 'Python CLI tool for analyzing Bitcoin transaction CSV data to detect potential fraud and anomalous address behavior. Extracts behavioral, temporal, and directed-graph network features, applies Isolation Forest anomaly detection and KMeans clustering, and generates multi-plot visualizations and PDF risk reports.',
@@ -58,8 +57,8 @@ export const projectsData: ProjectItem[] = [
     category: 'Security & Systems',
     status: 'WIP',
     language: 'Python',
-    difficulty: 'EXTREME',
     repo: 'https://github.com/AllRock666/veripoc',
+    detailUrl: '/projects/veripoc/',
     desc: 'Checks security scanner alerts by running proofs of concept in a Docker sandbox and judging them with deterministic oracles.',
     tech: 'Python, Docker, LLMs, OWASP ZAP, Nuclei, Semgrep',
     highlights: [
@@ -74,7 +73,6 @@ export const projectsData: ProjectItem[] = [
     category: 'AI & ML',
     status: 'COMPLETE',
     language: 'Python',
-    difficulty: 'HARD',
     repo: 'https://github.com/AllRock666/CaneCCS-MLOps-Sugarcane-CCS-Prediction-with-a-CI-CD-Pipeline-and-ML-Monitoring',
     desc: 'End-to-end MLOps pipeline that predicts Commercial Cane Sugar % for sugarcane batches, trained on synthetic weighbridge-lab data.',
     tech: 'scikit-learn, Flask, MLflow, Evidently, Jenkins, Docker, Prometheus, Grafana',
@@ -90,7 +88,6 @@ export const projectsData: ProjectItem[] = [
     category: 'Web & Mobile',
     status: 'COMPLETE',
     language: 'Python / JavaScript',
-    difficulty: 'HARD',
     repo: 'https://github.com/AllRock666/FloorViz',
     desc: 'Turns 2D floor plans (DXF, images, PDF) into interactive 3D models with browser and VR walkthroughs.',
     tech: 'Python, FastAPI, OpenCV, ezdxf, Three.js, WebXR, Docker',
@@ -106,7 +103,6 @@ export const projectsData: ProjectItem[] = [
     category: 'Web & Mobile',
     status: 'WIP',
     language: 'Dart',
-    difficulty: 'HARD',
     repo: '',
     desc: 'Offline study reader for Android: clip web pages, read them with math and code, annotate and revise.',
     tech: 'Flutter, Dart, Riverpod, Drift, SQLite FTS5',
@@ -122,7 +118,6 @@ export const projectsData: ProjectItem[] = [
     category: 'AI & ML',
     status: 'COMPLETE',
     language: 'JavaScript / Python',
-    difficulty: 'HARD',
     repo: 'https://github.com/AllRock666/MemoAI',
     desc: '🧠 An AI-powered Alzheimer’s memory companion designed for patients and caregivers. Features include voice/text interaction, semantic memory retrieval via ChromaDB, sliding-window cognitive anomaly detection, multilingual support (English, Hindi, Marathi), caregiver Telegram alerts via n8n, and JSONL patient data export.',
     tech: 'React Native, Expo, FastAPI, Groq LLMs, Whisper, LLaVA, ChromaDB, n8n',
@@ -139,7 +134,6 @@ export const projectsData: ProjectItem[] = [
     category: 'Security & Systems',
     status: 'COMPLETE',
     language: 'Python',
-    difficulty: 'HARD',
     repo: 'https://github.com/AllRock666/CertiWipe',
     desc: 'Storage Analyzer & Erasure Verification Tool providing drive sanitization compliant with NIST SP 800-88 Rev. 1. Generates RSA-2048 / SHA-256 signed digital erasure certificates (JSON and QR-coded PDF), with a Tkinter GUI and a Flask + SQLite verification server.',
     tech: 'Python, Cryptography (RSA-2048, SHA-256), Flask, SQLite, Tkinter, ReportLab',
@@ -156,7 +150,6 @@ export const projectsData: ProjectItem[] = [
     category: 'AI & ML',
     status: 'COMPLETE',
     language: 'Python',
-    difficulty: 'EXTREME',
     repo: 'https://github.com/AllRock666/CapsNETProject',
     desc: 'Viewpoint-invariant 3D object reconstruction from multi-view 2D images using PyTorch Capsule Networks with dynamic routing and a 3D convolutional voxel decoder exporting Wavefront .obj meshes via Marching Cubes.',
     tech: 'Python, PyTorch, Capsule Networks, Dynamic Routing, ConvTranspose3d, scikit-image',
@@ -173,7 +166,6 @@ export const projectsData: ProjectItem[] = [
     category: 'Game Dev',
     status: 'COMPLETE',
     language: 'Java',
-    difficulty: 'MEDIUM',
     repo: 'https://github.com/AllRock666/tile-based-rpg-engine',
     desc: 'A Java 2D top-down RPG built with javax.swing featuring tile-based movement, randomized NPC wandering AI, centralized collision detection, player-centered camera scrolling, and interactable world objects.',
     tech: 'Java, Swing, OOP',
@@ -190,7 +182,6 @@ export const projectsData: ProjectItem[] = [
     category: 'Security & Systems',
     status: 'WIP',
     language: 'Python / Verilog',
-    difficulty: 'EXTREME',
     repo: '',
     note: 'code not yet public',
     desc: 'Python software emulation and synthesizable Verilog RTL for an in-sensor cryptographic pipeline performing per-frame ECDSA P-256 signing using a CMOS pixel fixed-pattern-noise PUF.',

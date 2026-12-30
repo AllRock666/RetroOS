@@ -89,10 +89,6 @@ const Links: React.FC = () => {
           <span>MADE WITH</span>
           <span style={{ fontSize: '8px' }}>NOTEPAD</span>
         </div>
-        <div style={{ width: '88px', height: '31px', background: '#1971c2', color: '#fff', fontSize: '9px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', border: '1px solid #fff', boxShadow: '1px 1px 0px #000' }}>
-          <span>W3C VALID</span>
-          <span style={{ fontSize: '8px' }}>HTML 4.01</span>
-        </div>
         <div style={{ width: '88px', height: '31px', background: '#000', color: '#ffe066', fontSize: '9px', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #ffe066', boxShadow: '1px 1px 0px #000' }}>
           🐧 LINUX INSIDE
         </div>

@@ -64,9 +64,64 @@
   font-size: 12px;
 }
 
-.desktop-icon:hover .icon-text {
+.desktop-icon:hover .icon-text,
+.desktop-icon:focus-visible .icon-text {
   background-color: #000080;
   border: 1px dotted #ffffff;
+}
+
+.desktop-icon:focus-visible,
+.start-btn:focus-visible,
+.start-menu-item:focus-visible,
+.taskbar-window-btn:focus-visible,
+.explorer-item:focus-visible,
+.project-list-item:focus-visible,
+.win98-button:focus-visible,
+.window-container a:focus-visible,
+.window-container button:focus-visible {
+  outline: 2px dotted #000080;
+  outline-offset: 1px;
+}
+
+.desktop-icon:focus-visible {
+  outline-color: #ffffff;
+}
+
+.projects-split {
+  display: flex;
+  flex-grow: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.projects-sidebar {
+  width: 260px;
+  min-width: 220px;
+  overflow-y: auto;
+  background-color: #ffffff;
+  border-right: 2px solid #808080;
+}
+
+@media (max-width: 768px) {
+  .desktop-icons {
+    max-height: calc(100vh - 52px);
+    overflow-y: auto;
+    align-content: flex-start;
+  }
+
+  .projects-split {
+    flex-direction: column;
+  }
+
+  .projects-sidebar {
+    width: auto !important;
+    min-width: 0;
+    max-height: 36%;
+    margin: 8px 8px 0 8px !important;
+    border-right: none;
+    border-bottom: 2px solid #808080;
+    flex-shrink: 0;
+  }
 }
 
 .retro-marquee {

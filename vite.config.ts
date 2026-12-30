@@ -10,6 +10,8 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         os: resolve(__dirname, 'os/index.html'),
+        associativeMemoryQa: resolve(__dirname, 'projects/associative-memory-qa/index.html'),
+        veripoc: resolve(__dirname, 'projects/veripoc/index.html'),
       },
     },
   },

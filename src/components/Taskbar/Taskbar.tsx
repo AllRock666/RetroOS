@@ -56,32 +56,64 @@ const Taskbar: React.FC = () => {
 
   return (
     <div className="taskbar">
-      <div ref={startMenuRef} className="start-btn-container">
+      <div
+        ref={startMenuRef}
+        className="start-btn-container"
+        onKeyDown={(e) => {
+          if (e.key === 'Escape' && startMenuOpen) {
+            e.preventDefault();
+            setStartMenuOpen(false);
+            (startMenuRef.current?.querySelector('.start-btn') as HTMLElement | null)?.focus();
+          }
+        }}
+      >
         <div
           className={`start-btn ${startMenuOpen ? 'active' : ''}`}
+          role="button"
+          tabIndex={0}
+          aria-haspopup="menu"
+          aria-expanded={startMenuOpen}
           onClick={() => setStartMenuOpen(!startMenuOpen)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setStartMenuOpen(!startMenuOpen);
+            }
+          }}
         >
           <WinFlagIcon />
           <span style={{ fontWeight: 'bold' }}>Start</span>
         </div>
 
         {startMenuOpen && (
-          <div className="start-menu">
-            <div className="start-menu-sidebar">
+          <div className="start-menu" role="menu" aria-label="Start menu">
+            <div className="start-menu-sidebar" aria-hidden="true">
               <span>Windows 98</span>
             </div>
             <div className="start-menu-items" style={{ maxHeight: '70vh', overflowY: 'auto' }}>
               {allApps.map(app => (
-                <div key={app.executable} className="start-menu-item" onClick={() => launchApp(app.executable)}>
-                  <div className="start-menu-item-icon">
+                <div
+                  key={app.executable}
+                  className="start-menu-item"
+                  role="menuitem"
+                  tabIndex={0}
+                  onClick={() => launchApp(app.executable)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      launchApp(app.executable);
+                    }
+                  }}
+                >
+                  <div className="start-menu-item-icon" aria-hidden="true">
                     {app.icon === 'folder' ? '📁' : app.icon === 'text' ? '📄' : '⚙️'}
                   </div>
                   <span>{app.name}</span>
                 </div>
               ))}
               <div className="start-menu-divider"></div>
-              <a href="/" className="start-menu-item" style={{ textDecoration: 'none' }}>
-                <div className="start-menu-item-icon">🏠</div>
+              <a href="/" className="start-menu-item" role="menuitem" style={{ textDecoration: 'none' }}>
+                <div className="start-menu-item-icon" aria-hidden="true">🏠</div>
                 <span>Classic Homepage (/)</span>
               </a>
               <div style={{ padding: '5px 10px', fontSize: '0.75rem', color: '#808080', borderBottom: '1px dashed #808080' }}>
@@ -89,8 +121,19 @@ const Taskbar: React.FC = () => {
                 Type <code>help</code> inside TERMINAL.EXE.<br />
                 Some commands are intentionally undocumented.
               </div>
-              <div className="start-menu-item" onClick={() => { window.location.href = '/'; }}>
-                <div className="start-menu-item-icon">⏻</div>
+              <div
+                className="start-menu-item"
+                role="menuitem"
+                tabIndex={0}
+                onClick={() => { window.location.href = '/'; }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    window.location.href = '/';
+                  }
+                }}
+              >
+                <div className="start-menu-item-icon" aria-hidden="true">⏻</div>
                 <span>Exit to Homepage</span>
               </div>
             </div>
@@ -103,7 +146,16 @@ const Taskbar: React.FC = () => {
           <div
             key={win.id}
             className={`taskbar-window-btn ${win.isFocused ? 'active' : ''}`}
+            role="button"
+            tabIndex={0}
+            aria-pressed={win.isFocused && !win.isMinimized}
             onClick={() => handleWindowClick(win.id)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleWindowClick(win.id);
+              }
+            }}
             title={win.title}
           >
             {win.title}

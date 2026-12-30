@@ -133,15 +133,24 @@ const App: React.FC = () => {
           transformOrigin: 'center center', position: 'relative', overflow: 'hidden'
         }}
       >
-        <div className="desktop-icons">
+        <div className="desktop-icons" role="list" aria-label="Desktop shortcuts">
           {desktopNodes.map((node) => (
             <div 
               key={node.metadata.path} 
-              className="desktop-icon" 
+              className="desktop-icon"
+              role="button"
+              tabIndex={0}
+              aria-label={`Open ${node.metadata.name}`}
               onDoubleClick={() => handleIconDoubleClick(node)}
               onTouchEnd={() => handleIconDoubleClick(node)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleIconDoubleClick(node);
+                }
+              }}
             >
-              <div className="icon-image">{renderIcon(node.type, node.metadata.name)}</div>
+              <div className="icon-image" aria-hidden="true">{renderIcon(node.type, node.metadata.name)}</div>
               <div className="icon-text">{node.metadata.name}</div>
             </div>
           ))}
