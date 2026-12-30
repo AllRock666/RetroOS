@@ -1,0 +1,41 @@
+name: Deploy to Neocities
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: neocities-deploy
+      cancel-in-progress: false
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Deploy dist/ to Neocities
+        uses: bcomnes/deploy-to-neocities@3aacf5fffcde566990d808cf1015d906aca43ae0 # v3.0.7
+        with:
+          api_key: ${{ secrets.NEOCITIES_API_KEY }}
+          dist_dir: dist
+          cleanup: true
