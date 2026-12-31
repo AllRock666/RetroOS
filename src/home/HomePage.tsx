@@ -5,10 +5,10 @@ import { useResumeAvailable, RESUME_PDF_PATH } from '../utils/useResumeAvailable
 
 const FEATURED_IDS = new Set([
   'associative-memory-qa',
-  'decrypt',
   'veripoc',
-  'caneccs-mlops',
   'floorviz',
+  'caneccs-mlops',
+  'decrypt',
   'scholia'
 ]);
 
@@ -17,7 +17,12 @@ const CATEGORIES = ['All', 'Security & Systems', 'AI & ML', 'Game Dev', 'Web & M
 const HomePage: React.FC = () => {
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const resumeAvailable = useResumeAvailable();
+
+  const toggleExpanded = (id: string) => {
+    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   const visibleProjects: ProjectItem[] = showAllProjects
     ? projectsData.filter((p) => selectedCategory === 'All' || p.category === selectedCategory)
@@ -196,80 +201,148 @@ const HomePage: React.FC = () => {
 
               <div className="neo-sunken">
                 <div className="neo-projects-grid">
-                  {visibleProjects.map((proj) => (
-                    <article key={proj.id} className="neo-project-card">
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '6px', flexWrap: 'wrap' }}>
-                        <h2 style={{ margin: 0, fontSize: '15px', color: '#000080' }}>
-                          {proj.featured ? '★ ' : ''}
-                          {proj.name}
-                        </h2>
-                        <span
-                          style={{
-                            fontSize: '10px',
-                            fontWeight: 'bold',
-                            padding: '1px 5px',
-                            background: proj.status === 'COMPLETE' ? '#2b8a3e' : '#d9480f',
-                            color: '#ffffff'
-                          }}
-                        >
-                          {proj.status}
-                        </span>
-                      </div>
+                  {visibleProjects.map((proj) => {
+                    const isFeatured = Boolean(proj.featured);
+                    const isExpanded = Boolean(expandedIds[proj.id]);
+                    const hasMore = Boolean(proj.moreDetails && proj.moreDetails.length > 0);
+                    const detailsId = `project-details-${proj.id}`;
 
-                      {proj.featured && (
-                        <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#000080' }}>
-                          ★ Main Research
+                    return (
+                      <article
+                        key={proj.id}
+                        className={`neo-project-card${isFeatured ? ' neo-project-card-featured' : ''}`}
+                      >
+                        <div className="neo-card-header">
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                            <h2 style={{ margin: 0, fontSize: isFeatured ? '17px' : '15px', color: '#000080' }}>
+                              {isFeatured ? '★ ' : ''}
+                              {proj.name}
+                            </h2>
+                            {isFeatured && (
+                              <span className="neo-featured-badge">
+                                FEATURED
+                              </span>
+                            )}
+                          </div>
+                          <span
+                            style={{
+                              fontSize: '10px',
+                              fontWeight: 'bold',
+                              padding: '1px 5px',
+                              background: proj.status === 'COMPLETE' ? '#2b8a3e' : '#d9480f',
+                              color: '#ffffff'
+                            }}
+                          >
+                            {proj.status}
+                          </span>
                         </div>
-                      )}
 
-                      <div style={{ fontSize: '11px', color: '#555' }}>
-                        {proj.category} • {proj.language}
-                      </div>
-
-                      {proj.publication && (
-                        <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#5f3dc4' }}>
-                          📄 {proj.publication}
+                        <div style={{ fontSize: '11px', color: '#555' }}>
+                          {proj.category} • {proj.language}
+                          {proj.year ? ` • ${proj.year}` : ''}
                         </div>
-                      )}
 
-                      {proj.note && (
-                        <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#862e9c' }}>
-                          🔒 {proj.note}
-                        </div>
-                      )}
+                        {proj.publication && (
+                          <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#5f3dc4' }}>
+                            📄 {proj.publication}
+                          </div>
+                        )}
 
-                      <p style={{ margin: 0, fontSize: '12px', lineHeight: 1.45, color: '#111' }}>
-                        {proj.desc}
-                      </p>
+                        {proj.note && (
+                          <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#862e9c' }}>
+                            🔒 {proj.note}
+                          </div>
+                        )}
 
-                      <ul style={{ margin: 0, paddingLeft: '16px', fontSize: '11px', color: '#222', lineHeight: 1.4 }}>
-                        {proj.highlights.slice(0, 2).map((h, i) => (
-                          <li key={i}>{h}</li>
-                        ))}
-                      </ul>
-
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: 'auto', paddingTop: '4px' }}>
-                        {proj.tech.split(',').map((t, i) => (
-                          <span key={i} className="neo-tag">{t.trim()}</span>
-                        ))}
-                      </div>
-
-                      {(proj.detailUrl || proj.repo) && (
-                        <div style={{ marginTop: '4px', display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                          {proj.detailUrl && (
-                            <a href={proj.detailUrl} className="neo-btn" style={{ fontSize: '11px', padding: '3px 8px', background: '#000080', color: '#ffff00' }}>
-                              Read Case Study →
-                            </a>
+                        <div className={isFeatured && proj.screenshot ? 'neo-featured-body' : 'neo-standard-body'}>
+                          {proj.screenshot && (
+                            <div className="neo-screenshot-frame">
+                              <img
+                                src={proj.screenshot}
+                                alt={proj.screenshotAlt || `${proj.name} output screenshot`}
+                                loading="lazy"
+                                decoding="async"
+                                className="neo-screenshot-img"
+                              />
+                            </div>
                           )}
-                          {proj.repo && (
-                            <a href={proj.repo} target="_blank" rel="noreferrer" className="neo-btn" style={{ fontSize: '11px', padding: '3px 8px' }}>
-                              GitHub Repository ↗
-                            </a>
-                          )}
+
+                          <div className="neo-card-content">
+                            <p style={{ margin: 0, fontSize: '12px', lineHeight: 1.45, color: '#111' }}>
+                              {proj.desc}
+                            </p>
+
+                            {proj.metrics && proj.metrics.length > 0 && (
+                              <div className="neo-metrics-row" aria-label={`${proj.name} key metrics`}>
+                                {proj.metrics.slice(0, 3).map((m, idx) => (
+                                  <div key={idx} className="neo-metric-pill">
+                                    <span className="neo-metric-val">{m.value}</span>
+                                    <span className="neo-metric-lbl">{m.label}</span>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+
+                            <ul className="neo-bullets">
+                              {proj.highlights.slice(0, 3).map((h, i) => (
+                                <li key={i}>{h}</li>
+                              ))}
+                            </ul>
+
+                            {hasMore && isExpanded && (
+                              <ul id={detailsId} className="neo-bullets neo-bullets-more">
+                                {proj.moreDetails!.slice(0, 4).map((d, i) => (
+                                  <li key={i}>
+                                    <b>{d.label}:</b> {d.text}
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: 'auto', paddingTop: '4px' }}>
+                              {proj.tech.split(',').map((t, i) => (
+                                <span key={i} className="neo-tag">{t.trim()}</span>
+                              ))}
+                            </div>
+
+                            <div className="neo-card-actions">
+                              {hasMore && (
+                                <button
+                                  type="button"
+                                  className="neo-btn neo-more-btn"
+                                  aria-expanded={isExpanded}
+                                  aria-controls={detailsId}
+                                  onClick={() => toggleExpanded(proj.id)}
+                                >
+                                  {isExpanded ? 'Show less ▴' : 'Read more ▾'}
+                                </button>
+                              )}
+                              {proj.detailUrl && (
+                                <a
+                                  href={proj.detailUrl}
+                                  className="neo-btn"
+                                  style={{ fontSize: '11px', padding: '3px 8px', background: '#000080', color: '#ffff00' }}
+                                >
+                                  Read Case Study →
+                                </a>
+                              )}
+                              {proj.repo && (
+                                <a
+                                  href={proj.repo}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="neo-btn"
+                                  style={{ fontSize: '11px', padding: '3px 8px' }}
+                                >
+                                  GitHub Repository ↗
+                                </a>
+                              )}
+                            </div>
+                          </div>
                         </div>
-                      )}
-                    </article>
-                  ))}
+                      </article>
+                    );
+                  })}
                 </div>
               </div>
             </div>

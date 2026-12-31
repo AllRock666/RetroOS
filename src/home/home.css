@@ -272,8 +272,8 @@ button:focus-visible {
 
 .neo-projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .neo-project-card {
@@ -283,6 +283,136 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
+}
+
+.neo-project-card-featured {
+  grid-column: 1 / -1;
+  background: #eef3ff;
+  border: 2px ridge #000080;
+  padding: 12px;
+}
+
+.neo-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.neo-featured-badge {
+  font-size: 10px;
+  font-weight: bold;
+  padding: 1px 6px;
+  background: #ffff00;
+  color: #000080;
+  border: 1px solid #000080;
+}
+
+.neo-featured-body {
+  display: grid;
+  grid-template-columns: minmax(220px, 44%) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.neo-standard-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.neo-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+}
+
+.neo-screenshot-frame {
+  background: #0d1117;
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  box-shadow: inset 1px 1px 0 #000000;
+  padding: 2px;
+  overflow: hidden;
+}
+
+.neo-screenshot-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.neo-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 5px;
+}
+
+.neo-metric-pill {
+  background: #ffffff;
+  border-top: 1px solid #808080;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #dfdfdf;
+  border-bottom: 1px solid #dfdfdf;
+  padding: 4px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.neo-metric-val {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  font-weight: bold;
+  color: #000080;
+  word-break: break-word;
+}
+
+.neo-metric-lbl {
+  font-size: 10px;
+  color: #444444;
+  line-height: 1.25;
+}
+
+.neo-bullets {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 11.5px;
+  color: #222222;
+  line-height: 1.42;
+}
+
+.neo-bullets li {
+  margin-bottom: 3px;
+}
+
+.neo-bullets-more {
+  background: #ffffff;
+  border: 1px dashed #808080;
+  padding: 6px 8px 4px 22px;
+  font-size: 11px;
+  color: #1a1a1a;
+}
+
+.neo-card-actions {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.neo-more-btn {
+  font-size: 11px;
+  padding: 3px 8px;
 }
 
 .neo-tag {
@@ -312,6 +442,21 @@ button:focus-visible {
   }
 
   .neo-projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .neo-featured-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .neo-shell {
+    padding: 0 8px 18px;
+    margin: 10px auto;
+  }
+
+  .neo-metrics-row {
     grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -106,6 +106,14 @@ export function seedProjects() {
       lines.push('', 'Highlights:', ...proj.highlights.map((h) => `• ${h}`));
     }
 
+    if (proj.moreDetails && proj.moreDetails.length > 0) {
+      lines.push('', 'Engineering Details:', ...proj.moreDetails.map((d) => `• ${d.label}: ${d.text}`));
+    }
+
+    if (proj.metrics && proj.metrics.length > 0) {
+      lines.push('', 'Key Metrics:', ...proj.metrics.map((m) => `• ${m.value} (${m.label})`));
+    }
+
     if (proj.repo) {
       lines.push('', `GitHub Repo: ${proj.repo}`);
     }

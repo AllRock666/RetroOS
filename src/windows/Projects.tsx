@@ -7,6 +7,7 @@ const Projects: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedId, setSelectedId] = useState<string>(projectsData[0].id);
+  const [expandedDetails, setExpandedDetails] = useState<Record<string, boolean>>({});
 
   const filteredProjects = useMemo(() => {
     return projectsData.filter((p) => {
@@ -400,6 +401,40 @@ const Projects: React.FC = () => {
               </tbody>
             </table>
 
+            {/* Key Metrics */}
+            {currentProject.metrics && currentProject.metrics.length > 0 && (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '6px' }}>
+                {currentProject.metrics.slice(0, 3).map((m, idx) => (
+                  <div
+                    key={idx}
+                    className="win98-sunken"
+                    style={{ padding: '6px 8px', backgroundColor: '#ffffff', display: 'flex', flexDirection: 'column', gap: '2px' }}
+                  >
+                    <span style={{ fontFamily: 'monospace', fontSize: '12px', fontWeight: 'bold', color: '#000080' }}>
+                      {m.value}
+                    </span>
+                    <span style={{ fontSize: '10px', color: '#444444' }}>{m.label}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Screenshot */}
+            {currentProject.screenshot && (
+              <div
+                className="win98-sunken"
+                style={{ padding: '4px', backgroundColor: '#0d1117' }}
+              >
+                <img
+                  src={currentProject.screenshot}
+                  alt={currentProject.screenshotAlt || `${currentProject.name} screenshot`}
+                  loading="lazy"
+                  decoding="async"
+                  style={{ display: 'block', width: '100%', height: 'auto', maxHeight: '260px', objectFit: 'contain' }}
+                />
+              </div>
+            )}
+
             {/* Description */}
             <div>
               <div style={{ fontWeight: 'bold', fontSize: '12px', marginBottom: '4px', color: '#000' }}>
@@ -434,12 +469,51 @@ const Projects: React.FC = () => {
                   }}
                 >
                   <ul style={{ margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                    {currentProject.highlights.map((h, i) => (
+                    {currentProject.highlights.slice(0, 3).map((h, i) => (
                       <li key={i} style={{ color: '#222' }}>
                         {h}
                       </li>
                     ))}
                   </ul>
+                  {currentProject.moreDetails && currentProject.moreDetails.length > 0 && (
+                    <div style={{ marginTop: '8px' }}>
+                      <button
+                        type="button"
+                        className="win98-button"
+                        aria-expanded={Boolean(expandedDetails[currentProject.id])}
+                        aria-controls={`win98-more-${currentProject.id}`}
+                        onClick={() =>
+                          setExpandedDetails((prev) => ({
+                            ...prev,
+                            [currentProject.id]: !prev[currentProject.id]
+                          }))
+                        }
+                        style={{ fontSize: '11px', padding: '3px 10px', fontWeight: 'bold' }}
+                      >
+                        {expandedDetails[currentProject.id] ? 'Show less ▴' : 'Read more ▾'}
+                      </button>
+                      {expandedDetails[currentProject.id] && (
+                        <ul
+                          id={`win98-more-${currentProject.id}`}
+                          style={{
+                            margin: '8px 0 0 0',
+                            paddingLeft: '18px',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '4px',
+                            borderTop: '1px dashed #808080',
+                            paddingTop: '8px'
+                          }}
+                        >
+                          {currentProject.moreDetails.slice(0, 4).map((d, idx) => (
+                            <li key={idx} style={{ color: '#222' }}>
+                              <b>{d.label}:</b> {d.text}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             )}

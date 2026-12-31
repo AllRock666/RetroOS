@@ -6,11 +6,23 @@ export interface SkillGroup {
 export const skillsData: SkillGroup[] = [
   {
     group: 'Languages',
-    items: ['Python', 'TypeScript / JavaScript', 'Dart', 'Java', 'SQL (SQLite)'],
+    items: ['Python', 'TypeScript / JavaScript', 'Dart', 'Java', 'C++', 'Rust', 'SQL (SQLite)'],
   },
   {
-    group: 'Frameworks & Tools',
-    items: ['PyTorch', 'scikit-learn', 'FastAPI', 'Flask', 'React', 'Flutter', 'Docker', 'Git'],
+    group: 'AI / ML',
+    items: ['PyTorch', 'scikit-learn', 'Sentence-Transformers', 'FAISS', 'ChromaDB', 'OpenCV', 'MLflow'],
+  },
+  {
+    group: 'Backend',
+    items: ['FastAPI', 'Flask', 'SQLite'],
+  },
+  {
+    group: 'DevOps',
+    items: ['Docker', 'Jenkins', 'Prometheus', 'Grafana', 'Git', 'Linux'],
+  },
+  {
+    group: 'Web & Mobile',
+    items: ['React', 'React Native', 'Flutter', 'Three.js'],
   },
   {
     group: 'Areas',
@@ -18,6 +30,6 @@ export const skillsData: SkillGroup[] = [
   },
   {
     group: 'Familiarity (Experimented / Learning)',
-    items: ['Rust', 'C++', 'Verilog RTL', 'Linux'],
+    items: ['Verilog RTL'],
   },
 ];
