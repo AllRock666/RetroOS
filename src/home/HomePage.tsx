@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { projectsData, type ProjectItem } from '../data/projectsData';
 import { skillsData } from '../data/skillsData';
 import { useResumeAvailable, RESUME_PDF_PATH } from '../utils/useResumeAvailable';
+import { ScreenshotLightbox } from '../components/ScreenshotLightbox/ScreenshotLightbox';
+import { useScreenshotLightbox } from '../components/ScreenshotLightbox/useScreenshotLightbox';
 
 const FEATURED_IDS = new Set([
   'associative-memory-qa',
@@ -19,6 +21,7 @@ const HomePage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const resumeAvailable = useResumeAvailable();
+  const { activeImage, openLightbox, closeLightbox } = useScreenshotLightbox();
 
   const toggleExpanded = (id: string) => {
     setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -257,13 +260,32 @@ const HomePage: React.FC = () => {
                         <div className={isFeatured && proj.screenshot ? 'neo-featured-body' : 'neo-standard-body'}>
                           {proj.screenshot && (
                             <div className="neo-screenshot-frame">
-                              <img
-                                src={proj.screenshot}
-                                alt={proj.screenshotAlt || `${proj.name} output screenshot`}
-                                loading="lazy"
-                                decoding="async"
-                                className="neo-screenshot-img"
-                              />
+                              <button
+                                type="button"
+                                className="neo-screenshot-btn"
+                                aria-label={`Enlarge ${proj.name} screenshot`}
+                                onClick={(e) =>
+                                  openLightbox(
+                                    {
+                                      src: proj.screenshot!,
+                                      alt: proj.screenshotAlt || `${proj.name} output screenshot`,
+                                      title: proj.name
+                                    },
+                                    e.currentTarget
+                                  )
+                                }
+                              >
+                                <img
+                                  src={proj.screenshot}
+                                  alt={proj.screenshotAlt || `${proj.name} output screenshot`}
+                                  loading="lazy"
+                                  decoding="async"
+                                  className="neo-screenshot-img"
+                                />
+                                <span className="neo-screenshot-hint" aria-hidden="true">
+                                  🔍 Click to enlarge
+                                </span>
+                              </button>
                             </div>
                           )}
 
@@ -428,6 +450,8 @@ const HomePage: React.FC = () => {
           </section>
         </main>
       </div>
+
+      <ScreenshotLightbox image={activeImage} onClose={closeLightbox} />
     </div>
   );
 };

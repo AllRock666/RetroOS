@@ -349,6 +349,145 @@ button:focus-visible {
   height: auto;
 }
 
+.neo-screenshot-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  position: relative;
+  text-align: left;
+}
+
+.neo-screenshot-btn:focus-visible {
+  outline: 2px solid #ffbf00;
+  outline-offset: -2px;
+}
+
+.neo-screenshot-hint {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  background: rgba(0, 0, 128, 0.88);
+  color: #ffff00;
+  border: 1px solid #ffffff;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 2px 6px;
+  pointer-events: none;
+}
+
+.neo-lightbox-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(94vw, 1240px);
+  max-height: 94vh;
+  margin: auto;
+  overflow: visible;
+}
+
+.neo-lightbox-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.neo-lightbox-window {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 94vh;
+}
+
+.neo-lightbox-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-right: 8px;
+}
+
+.neo-win-close {
+  background: #c0c0c0;
+  color: #000000;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #000000;
+  border-bottom: 2px solid #000000;
+  box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 1;
+  width: 20px;
+  height: 18px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.neo-win-close:active {
+  border-top: 2px solid #000000;
+  border-left: 2px solid #000000;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+}
+
+.neo-lightbox-body {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.neo-lightbox-img-wrap {
+  padding: 4px;
+  background: #0d1117;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: auto;
+}
+
+.neo-lightbox-img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(94vh - 110px);
+  width: auto;
+  height: auto;
+}
+
+.neo-lightbox-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.neo-lightbox-caption {
+  font-size: 11px;
+  color: #222222;
+  flex: 1;
+  min-width: 180px;
+}
+
+.neo-lightbox-open-full {
+  display: none;
+  font-size: 11px;
+  padding: 3px 8px;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .neo-lightbox-open-full {
+    display: inline-flex;
+  }
+}
+
 .neo-metrics-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));

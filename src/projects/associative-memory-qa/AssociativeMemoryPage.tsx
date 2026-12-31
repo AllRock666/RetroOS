@@ -1,6 +1,16 @@
 import React from 'react';
+import { ScreenshotLightbox } from '../../components/ScreenshotLightbox/ScreenshotLightbox';
+import { useScreenshotLightbox } from '../../components/ScreenshotLightbox/useScreenshotLightbox';
+
+const BENCHMARK_SCREENSHOT = {
+  src: '/screenshots/associative-memory-qa.webp',
+  alt: 'Associative-Memory-QA Scientific Benchmarks dashboard displaying HotpotQA All@10 metrics and artifact provenance',
+  title: 'Associative-Memory-QA'
+};
 
 const AssociativeMemoryPage: React.FC = () => {
+  const { activeImage, openLightbox, closeLightbox } = useScreenshotLightbox();
+
   return (
     <div className="neo-shell">
       <a href="#main-content" className="neo-skip-link">
@@ -81,6 +91,34 @@ const AssociativeMemoryPage: React.FC = () => {
         </aside>
 
         <main id="main-content">
+          {/* Screenshot */}
+          <section className="neo-box">
+            <div className="neo-titlebar">
+              <span>BENCHMARK_DASHBOARD.WEBP</span>
+            </div>
+            <div style={{ padding: '8px' }}>
+              <div className="neo-screenshot-frame">
+                <button
+                  type="button"
+                  className="neo-screenshot-btn"
+                  aria-label="Enlarge Associative-Memory-QA screenshot"
+                  onClick={(e) => openLightbox(BENCHMARK_SCREENSHOT, e.currentTarget)}
+                >
+                  <img
+                    src={BENCHMARK_SCREENSHOT.src}
+                    alt={BENCHMARK_SCREENSHOT.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="neo-screenshot-img"
+                  />
+                  <span className="neo-screenshot-hint" aria-hidden="true">
+                    🔍 Click to enlarge
+                  </span>
+                </button>
+              </div>
+            </div>
+          </section>
+
           {/* 1. Problem */}
           <section id="problem" className="neo-box">
             <div className="neo-titlebar">
@@ -219,6 +257,8 @@ const AssociativeMemoryPage: React.FC = () => {
           </section>
         </main>
       </div>
+
+      <ScreenshotLightbox image={activeImage} onClose={closeLightbox} />
     </div>
   );
 };

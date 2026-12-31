@@ -1,6 +1,16 @@
 import React from 'react';
+import { ScreenshotLightbox } from '../../components/ScreenshotLightbox/ScreenshotLightbox';
+import { useScreenshotLightbox } from '../../components/ScreenshotLightbox/useScreenshotLightbox';
+
+const REPORT_SCREENSHOT = {
+  src: '/screenshots/veripoc.webp',
+  alt: 'VeriPoC triage report view showing 100% precision, 100% recall, 85.7% strict FPRR, and CWE-89 SQLi verification proof',
+  title: 'VeriPoC'
+};
 
 const VeriPoCPage: React.FC = () => {
+  const { activeImage, openLightbox, closeLightbox } = useScreenshotLightbox();
+
   return (
     <div className="neo-shell">
       <a href="#main-content" className="neo-skip-link">
@@ -80,6 +90,34 @@ const VeriPoCPage: React.FC = () => {
         </aside>
 
         <main id="main-content">
+          {/* Screenshot */}
+          <section className="neo-box">
+            <div className="neo-titlebar">
+              <span>TRIAGE_REPORT.WEBP</span>
+            </div>
+            <div style={{ padding: '8px' }}>
+              <div className="neo-screenshot-frame">
+                <button
+                  type="button"
+                  className="neo-screenshot-btn"
+                  aria-label="Enlarge VeriPoC screenshot"
+                  onClick={(e) => openLightbox(REPORT_SCREENSHOT, e.currentTarget)}
+                >
+                  <img
+                    src={REPORT_SCREENSHOT.src}
+                    alt={REPORT_SCREENSHOT.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="neo-screenshot-img"
+                  />
+                  <span className="neo-screenshot-hint" aria-hidden="true">
+                    🔍 Click to enlarge
+                  </span>
+                </button>
+              </div>
+            </div>
+          </section>
+
           {/* 1. Problem */}
           <section id="problem" className="neo-box">
             <div className="neo-titlebar">
@@ -235,6 +273,8 @@ const VeriPoCPage: React.FC = () => {
           </section>
         </main>
       </div>
+
+      <ScreenshotLightbox image={activeImage} onClose={closeLightbox} />
     </div>
   );
 };
