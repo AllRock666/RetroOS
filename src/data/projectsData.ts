@@ -228,7 +228,7 @@ export const projectsData: ProjectItem[] = [
       },
       {
         label: 'Testing & results',
-        text: '10-seed synthetic/injected anomaly suite hit 0.964 AUROC and 0.869 Recall@K; 38/38 pytest checks pass (extended after publication).'
+        text: '10-seed synthetic/injected anomaly suite hit 0.964 AUROC and 0.869 Recall@K; 42/42 pytest checks pass (extended after publication).'
       },
       {
         label: 'Limitations',
